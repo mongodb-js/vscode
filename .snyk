@@ -135,4 +135,14 @@ ignore:
           bundle. No fix is available.
         expires: 2026-10-25T00:00:00.000Z
         created: 2026-09-25T00:00:00.000Z
+  SNYK-JS-HIGHLIGHTJS-22744612:
+    - '*':
+        reason: >-
+          Not currently exploitable: highlight.js is bundled only through
+          unused @lg-chat/message and @leafygreen-ui/code exports from
+          compass-components. The extension does not render those components
+          or call highlight()/highlightAuto(). No fixed version is available;
+          the latest release (11.12.0) is also affected.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-11-30T00:00:00.000Z
 patch: {}
