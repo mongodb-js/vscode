@@ -123,23 +123,6 @@ suite('openMongoDBDocument Command Test Suite', function () {
     });
 
     suite('with ejson format', function () {
-      let documentViewAndEditFormat;
-
-      beforeEach(async function () {
-        documentViewAndEditFormat = vscode.workspace
-          .getConfiguration('mdb')
-          .get('documentViewAndEditFormat');
-        await vscode.workspace
-          .getConfiguration('mdb')
-          .update('documentViewAndEditFormat', 'ejson', true);
-      });
-
-      afterEach(async function () {
-        await vscode.workspace
-          .getConfiguration('mdb')
-          .update('documentViewAndEditFormat', documentViewAndEditFormat, true);
-      });
-
       test('mdb.openMongoDBDocumentFromDataBrowser opens a document with ejson format (all types)', async function () {
         const testDocument = getTestDocumentItem(
           mdbTestExtension.testExtensionController._connectionController.getActiveConnectionId(),
