@@ -14,6 +14,9 @@ import { TelemetryService } from '../../../telemetry';
 import { TEST_DATABASE_URI } from '../dbTestHelper';
 import { waitFor } from '../waitFor';
 
+// The number of databases depends on the shared test server's state.
+const FOUND_DATABASES_REGEX = /Found \d+ databases?/;
+
 function timeout(ms: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -546,11 +549,11 @@ suite('MCPController test suite', function () {
           }),
         ]);
 
-        expect(JSON.stringify(firstResponse.content)).to.contain(
-          'Found 3 databases',
+        expect(JSON.stringify(firstResponse.content)).to.match(
+          FOUND_DATABASES_REGEX,
         );
-        expect(JSON.stringify(secondResponse.content)).to.contain(
-          'Found 3 databases',
+        expect(JSON.stringify(secondResponse.content)).to.match(
+          FOUND_DATABASES_REGEX,
         );
       });
     });
@@ -586,11 +589,11 @@ suite('MCPController test suite', function () {
             }),
           ]);
 
-          expect(JSON.stringify(firstResponse.content)).to.contain(
-            'Found 3 databases',
+          expect(JSON.stringify(firstResponse.content)).to.match(
+            FOUND_DATABASES_REGEX,
           );
-          expect(JSON.stringify(secondResponse.content)).to.contain(
-            'Found 3 databases',
+          expect(JSON.stringify(secondResponse.content)).to.match(
+            FOUND_DATABASES_REGEX,
           );
 
           // Now disconnect
@@ -658,26 +661,39 @@ suite('MCPController test suite', function () {
             connectionString: TEST_DATABASE_URI,
           });
 
-          // A little timeout
-          await timeout(100);
+          // The MCP connection managers switch to the new connection asynchronously
+          // after ACTIVE_CONNECTION_CHANGED, so poll until both clients see it.
+          let bothConnected = false;
+          let requestInFlight = false;
+          await waitFor(() => {
+            if (!requestInFlight) {
+              requestInFlight = true;
+              void Promise.all([
+                firstClient.callTool({ name: 'list-databases', arguments: {} }),
+                secondClient.callTool({
+                  name: 'list-databases',
+                  arguments: {},
+                }),
+              ])
+                .then(([first, second]) => {
+                  firstResponse = first;
+                  secondResponse = second;
+                  bothConnected =
+                    FOUND_DATABASES_REGEX.test(JSON.stringify(first.content)) &&
+                    FOUND_DATABASES_REGEX.test(JSON.stringify(second.content));
+                })
+                .finally(() => {
+                  requestInFlight = false;
+                });
+            }
+            return bothConnected;
+          }, 100);
 
-          // Next call should respond back with disconnected content
-          [firstResponse, secondResponse] = await Promise.all([
-            firstClient.callTool({
-              name: 'list-databases',
-              arguments: {},
-            }),
-            secondClient.callTool({
-              name: 'list-databases',
-              arguments: {},
-            }),
-          ]);
-
-          expect(JSON.stringify(firstResponse.content)).to.contain(
-            'Found 3 databases',
+          expect(JSON.stringify(firstResponse.content)).to.match(
+            FOUND_DATABASES_REGEX,
           );
-          expect(JSON.stringify(secondResponse.content)).to.contain(
-            'Found 3 databases',
+          expect(JSON.stringify(secondResponse.content)).to.match(
+            FOUND_DATABASES_REGEX,
           );
         });
       },
@@ -715,11 +731,11 @@ suite('MCPController test suite', function () {
           }),
         ]);
 
-        expect(JSON.stringify(firstClientResponse.content)).to.contain(
-          'Found 3 databases',
+        expect(JSON.stringify(firstClientResponse.content)).to.match(
+          FOUND_DATABASES_REGEX,
         );
-        expect(JSON.stringify(secondClientResponse.content)).to.contain(
-          'Found 3 databases',
+        expect(JSON.stringify(secondClientResponse.content)).to.match(
+          FOUND_DATABASES_REGEX,
         );
         // There should be 2 connection managers for the two clients we created
         await waitFor(
@@ -776,11 +792,11 @@ suite('MCPController test suite', function () {
         }),
       ]);
 
-      expect(JSON.stringify(firstResponse.content)).to.contain(
-        'Found 3 databases',
+      expect(JSON.stringify(firstResponse.content)).to.match(
+        FOUND_DATABASES_REGEX,
       );
-      expect(JSON.stringify(secondResponse.content)).to.contain(
-        'Found 3 databases',
+      expect(JSON.stringify(secondResponse.content)).to.match(
+        FOUND_DATABASES_REGEX,
       );
 
       // Closing second client to test that it clears up and not affect the
@@ -804,8 +820,8 @@ suite('MCPController test suite', function () {
           .catch((error) => error.message),
       ]);
       // Only first client responds with actual tool response
-      expect(JSON.stringify(firstResponse.content)).to.contain(
-        'Found 3 databases',
+      expect(JSON.stringify(firstResponse.content)).to.match(
+        FOUND_DATABASES_REGEX,
       );
       expect(secondResponse).to.contain('Not connected');
 
