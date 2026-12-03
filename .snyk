@@ -145,4 +145,16 @@ ignore:
           the latest release (11.12.0) is also affected.
         expires: 2027-02-28T00:00:00.000Z
         created: 2026-11-30T00:00:00.000Z
+  SNYK-JS-PICOMATCH-23050693:
+    - '*':
+        reason: >-
+          Not applicable: the only shipped use is micromatch.isMatch() in
+          src/utils/playground.ts, matching directory names against the user's
+          own excludeFromPlaygroundsSearch setting, so the worst case is a
+          folder with a newline in its name being searched for playgrounds.
+          Other paths are dev-only tooling (depcheck, webfont, eslint). No
+          fixed version is published; the fix is on picomatch master only and
+          the latest release (4.0.7) is also affected.
+        expires: 2027-03-02T00:00:00.000Z
+        created: 2026-12-02T00:00:00.000Z
 patch: {}
