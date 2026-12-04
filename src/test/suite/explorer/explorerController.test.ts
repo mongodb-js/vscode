@@ -163,6 +163,71 @@ suite('Explorer Controller Test Suite', function () {
     expect(connectionsItems[1].label).to.equal('shouldfail');
   });
 
+  suite('connection tree item ids', function () {
+    // VS Code identifies tree items by id: a menu opened on an item, or the
+    // selection, is lost when a refresh gives the item a new id.
+    test('keeps the id across refreshes while the state is unchanged', async function () {
+      const testConnectionController =
+        mdbTestExtension.testExtensionController._connectionController;
+      const treeController =
+        mdbTestExtension.testExtensionController._explorerController.getTreeController();
+
+      await testConnectionController.addNewConnectionStringAndConnect({
+        connectionString: TEST_DATABASE_URI,
+      });
+
+      const [first] = await treeController.getChildren();
+      const [second] = await treeController.getChildren();
+
+      expect(first.collapsibleState).to.equal(
+        vscode.TreeItemCollapsibleState.Expanded,
+      );
+      expect(second.id).to.equal(first.id);
+    });
+
+    test('keeps the id when the user collapses the connection', async function () {
+      const testConnectionController =
+        mdbTestExtension.testExtensionController._connectionController;
+      const treeController =
+        mdbTestExtension.testExtensionController._explorerController.getTreeController();
+
+      await testConnectionController.addNewConnectionStringAndConnect({
+        connectionString: TEST_DATABASE_URI,
+      });
+
+      const [expanded] = await treeController.getChildren();
+      expanded.onDidCollapse();
+      const [collapsed] = await treeController.getChildren();
+
+      expect(collapsed.collapsibleState).to.equal(
+        vscode.TreeItemCollapsibleState.Collapsed,
+      );
+      expect(collapsed.id).to.equal(expanded.id);
+    });
+
+    test('uses a new id when the extension changes the state', async function () {
+      const testConnectionController =
+        mdbTestExtension.testExtensionController._connectionController;
+      const treeController =
+        mdbTestExtension.testExtensionController._explorerController.getTreeController();
+
+      await testConnectionController.addNewConnectionStringAndConnect({
+        connectionString: TEST_DATABASE_URI,
+      });
+      const [connected] = await treeController.getChildren();
+
+      // Disconnecting collapses the item, which VS Code only applies to an id
+      // it has not seen before.
+      await testConnectionController.disconnect();
+      const [disconnected] = await treeController.getChildren();
+
+      expect(disconnected.collapsibleState).to.equal(
+        vscode.TreeItemCollapsibleState.Collapsed,
+      );
+      expect(disconnected.id).to.not.equal(connected.id);
+    });
+  });
+
   test('shows connection names sorted alphabetically in the tree', async function () {
     const testConnectionController =
       mdbTestExtension.testExtensionController._connectionController;
