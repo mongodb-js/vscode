@@ -300,9 +300,14 @@ test('Launch Shell > connect via SSL', async () => {
     })
     .not.toBe('');
   const params = new URL(recorded()).searchParams;
+  // Windows paths are case-insensitive; the file dialog lowercases the drive.
+  const normalize = (p: string | null): string | null =>
+    p && process.platform === 'win32' ? p.toLowerCase() : p;
   expect(params.get('tls')).toBe('true');
-  expect(params.get('tlsCAFile')).toBe(path.join(certsDir, 'ca.pem'));
-  expect(params.get('tlsCertificateKeyFile')).toBe(
-    path.join(certsDir, 'client.pem'),
+  expect(normalize(params.get('tlsCAFile'))).toBe(
+    normalize(path.join(certsDir, 'ca.pem')),
+  );
+  expect(normalize(params.get('tlsCertificateKeyFile'))).toBe(
+    normalize(path.join(certsDir, 'client.pem')),
   );
 });
