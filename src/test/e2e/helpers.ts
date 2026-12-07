@@ -573,12 +573,16 @@ export function installFakeMongosh(): { binDir: string; outFile: string } {
     darwin: 'osx',
     linux: 'linux',
   }[process.platform as 'win32' | 'darwin' | 'linux'];
-  if (process.platform !== 'win32') {
-    updateUserSetting(`terminal.integrated.profiles.${key}`, {
-      'e2e-sh': { path: '/bin/sh' },
-    });
-    updateUserSetting(`terminal.integrated.defaultProfile.${key}`, 'e2e-sh');
-  }
+  // Run the terminal with cmd.exe on Windows and /bin/sh elsewhere.
+  updateUserSetting(`terminal.integrated.profiles.${key}`, {
+    'e2e-shell': {
+      path:
+        process.platform === 'win32'
+          ? (process.env.ComSpec ?? 'C:\\Windows\\System32\\cmd.exe')
+          : '/bin/sh',
+    },
+  });
+  updateUserSetting(`terminal.integrated.defaultProfile.${key}`, 'e2e-shell');
   updateUserSetting(`terminal.integrated.env.${key}`, {
     PATH: `${binDir}${path.delimiter}\${env:PATH}`,
     MDB_FAKE_MONGOSH_OUT: outFile,
