@@ -1,6 +1,4 @@
 import fs from 'fs';
-import os from 'os';
-import path from 'path';
 import {
   test,
   expect,
@@ -14,8 +12,8 @@ import {
   waitForExtensionReady,
   connectToMongoDB,
   executeCommand,
+  installFakeMongosh,
   copyExtensionLogs,
-  updateUserSetting,
   TEST_DATABASE_PORT,
 } from './helpers';
 
@@ -24,45 +22,11 @@ let page: Page;
 let fakeBinDir: string;
 let outFile: string;
 
-/** Put a fake `mongosh` first on PATH (picked up by VS Code's terminals). */
-function installFakeMongosh(): void {
-  fakeBinDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fake-mongosh-'));
-  outFile = path.join(fakeBinDir, 'argv.txt');
-  if (process.platform === 'win32') {
-    fs.writeFileSync(
-      path.join(fakeBinDir, 'mongosh.cmd'),
-      '@echo off\r\necho %*>"%MDB_FAKE_MONGOSH_OUT%"\r\n',
-    );
-  } else {
-    const bin = path.join(fakeBinDir, 'mongosh');
-    fs.writeFileSync(
-      bin,
-      '#!/bin/sh\nprintf \'%s\' "$1" > "$MDB_FAKE_MONGOSH_OUT"\n',
-    );
-    fs.chmodSync(bin, 0o755);
-  }
-
-  const key = {
-    win32: 'windows',
-    darwin: 'osx',
-    linux: 'linux',
-  }[process.platform as 'win32' | 'darwin' | 'linux'];
-  if (process.platform !== 'win32') {
-    updateUserSetting(`terminal.integrated.profiles.${key}`, {
-      'e2e-sh': { path: '/bin/sh' },
-    });
-    updateUserSetting(`terminal.integrated.defaultProfile.${key}`, 'e2e-sh');
-  }
-  updateUserSetting(`terminal.integrated.env.${key}`, {
-    PATH: `${fakeBinDir}${path.delimiter}\${env:PATH}`,
-    MDB_FAKE_MONGOSH_OUT: outFile,
-  });
-}
-
 test.beforeAll(async function () {
   await startMongoDB();
   electronApp = await launchVSCode();
-  installFakeMongosh(); // after launch: launchVSCode rewrites settings.json
+  // After launch: launchVSCode rewrites settings.json.
+  ({ binDir: fakeBinDir, outFile } = installFakeMongosh());
   page = await electronApp.firstWindow();
   await waitForExtensionReady(page);
 });

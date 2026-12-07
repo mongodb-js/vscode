@@ -546,6 +546,46 @@ export function updateUserSetting(key: string, value: unknown): unknown {
   return previous;
 }
 
+/**
+ * Put a fake `mongosh` first on PATH (picked up by VS Code's terminals). It
+ * records its first argument, the connection string, in `outFile`. Call after
+ * `launchVSCode`, which rewrites settings.json. Remove `binDir` when done.
+ */
+export function installFakeMongosh(): { binDir: string; outFile: string } {
+  const binDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fake-mongosh-'));
+  const outFile = path.join(binDir, 'argv.txt');
+  if (process.platform === 'win32') {
+    fs.writeFileSync(
+      path.join(binDir, 'mongosh.cmd'),
+      '@echo off\r\necho %*>"%MDB_FAKE_MONGOSH_OUT%"\r\n',
+    );
+  } else {
+    const bin = path.join(binDir, 'mongosh');
+    fs.writeFileSync(
+      bin,
+      '#!/bin/sh\nprintf \'%s\' "$1" > "$MDB_FAKE_MONGOSH_OUT"\n',
+    );
+    fs.chmodSync(bin, 0o755);
+  }
+
+  const key = {
+    win32: 'windows',
+    darwin: 'osx',
+    linux: 'linux',
+  }[process.platform as 'win32' | 'darwin' | 'linux'];
+  if (process.platform !== 'win32') {
+    updateUserSetting(`terminal.integrated.profiles.${key}`, {
+      'e2e-sh': { path: '/bin/sh' },
+    });
+    updateUserSetting(`terminal.integrated.defaultProfile.${key}`, 'e2e-sh');
+  }
+  updateUserSetting(`terminal.integrated.env.${key}`, {
+    PATH: `${binDir}${path.delimiter}\${env:PATH}`,
+    MDB_FAKE_MONGOSH_OUT: outFile,
+  });
+  return { binDir, outFile };
+}
+
 export async function getEditorText(
   editorGroup: Locator,
   electronApp: ElectronApplication,
