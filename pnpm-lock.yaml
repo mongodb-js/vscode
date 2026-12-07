@@ -7,7 +7,7 @@ settings:
 overrides:
   '@hono/node-server': ^2.1.6
   '@mongodb-js/devtools-connect': ^3.17.15
-  '@vscode/vsce>minimatch': ^11.0.1
+  '@vscode/vsce>minimatch': ^11.0.10
   '@xmldom/xmldom': ^0.9.10
   basic-ftp: ^6.2.1
   bson: ^7.3.2
@@ -26,7 +26,7 @@ overrides:
   serialize-javascript: ^7.0.5
   trim: ^0.0.3
   undici: ^7.30.1
-  vscode-languageclient>minimatch: ^11.0.1
+  vscode-languageclient>minimatch: ^11.0.10
 
 patchedDependencies:
   vscode-languageclient@10.1.1:
@@ -5749,6 +5749,7 @@ packages:
   macos-export-certificate-and-key@2.0.1:
     resolution: {integrity: sha512-2Y2lbgJ1s4iglK7WCRApKhn+52x5xm6wgT+WCHn3bznLeVUACl14aHG5f3zb1o4tUzdLQ7scad5T6YxpvM92Tw==}
     os: [darwin]
+    deprecated: This package is archived and deprecated, it will not get any updates. Use @mongodb-js/macos-export-certificate-and-key instead.
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -5936,8 +5937,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -6094,12 +6095,14 @@ packages:
 
   mongodb-ns@3.0.3:
     resolution: {integrity: sha512-ctpHlSXGYlIim3JSgcsQjNkgB4CWvwWSFIxKFphSY/MoY/2i6E5rtVkOt1FBbSjEJYa2XvD4c+G2BbLfjhQqaQ==}
+    deprecated: This package is archived and deprecated, it will not get any updates. Use @mongodb-js/mongodb-ns instead.
 
   mongodb-ns@3.2.1:
     resolution: {integrity: sha512-PhuRl7oAzHbILnn+DoJkHnfduh7VRKMYnkzOv/x32GC8YvnhYXr42rhzxIK/UQvyZcnG968yVvCvjF2xSUP1OQ==}
 
   mongodb-ns@3.2.3:
     resolution: {integrity: sha512-+ECvmAqkRkzbDTC+75EmMYjRS1lVObUX7qtytRwR5xDBoBvC1XBmSnBFgZS/l1piMYKd3bHazd58L8rVjQLnAg==}
+    deprecated: This package is archived and deprecated, it will not get any updates. Use @mongodb-js/mongodb-ns instead.
 
   mongodb-query-parser@5.1.3:
     resolution: {integrity: sha512-nftNIxEqfPF+8UFlACutzfYxeQKfl8vM/68VKQrVw8Z1CuaQWR2vA8jYh0nwueMGTV0XXEw5+Z99rx4inNZ9ag==}
@@ -13242,7 +13245,7 @@ snapshots:
       jsonc-parser: 3.3.1
       marked: 18.1.3
       mime: 1.6.0
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       parse5: 8.0.1
       proper-lockfile: 4.1.2
       read: 1.0.7
@@ -16141,7 +16144,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.12
 
-  minimatch@11.0.9:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
@@ -18240,7 +18243,7 @@ snapshots:
 
   vscode-languageclient@10.1.1(patch_hash=35fb6b0c72705b7a0b7db27cc6afb21504e3f72a3b003a486655210c6388e7af):
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       vscode-languageserver-protocol: 3.18.3
       vscode-languageserver-textdocument: 1.0.14
