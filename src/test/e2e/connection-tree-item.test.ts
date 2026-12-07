@@ -1,8 +1,3 @@
-// Regression tests for connection tree item ids. VS Code identifies tree items
-// by id; when every tree refresh gave connections a new id, a context menu
-// opened before a refresh ran its command without the tree item ("Cannot read
-// properties of undefined (reading 'connectionId')"), and clicking a
-// connection lost the selection.
 import {
   test,
   expect,
