@@ -13,8 +13,11 @@ runs:
       id: get-vscode-node-version
       shell: bash
       run: |
-        # Fetch Node.js version from VS Code's .nvmrc, default to 22.21.1 if unavailable
-        NODE_VERSION=$(curl -fsSL https://raw.githubusercontent.com/microsoft/vscode/main/.nvmrc | tr -d '[:space:]')
+        # Fetch Node.js version from VS Code's .nvmrc, default to 22.21.1 if unavailable.
+        # On failure (e.g. a transient 429, or a transfer cut short mid-read), clear
+        # NODE_VERSION rather than letting bash's `set -eo pipefail` abort the step or
+        # leaving a partially-downloaded value in place.
+        NODE_VERSION=$(curl --retry 3 --retry-delay 2 -fsSL https://raw.githubusercontent.com/microsoft/vscode/main/.nvmrc | tr -d '[:space:]') || NODE_VERSION=""
         if [ -z "$NODE_VERSION" ]; then
           NODE_VERSION="22.21.1"
         fi
