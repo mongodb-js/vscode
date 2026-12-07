@@ -228,7 +228,8 @@ export async function launchVSCode(): Promise<ElectronApplication> {
       'workbench.welcomePage.walkthroughs.openOnInstall': false,
       'telemetry.telemetryLevel': 'off',
       'mdb.confirmRunAll': false,
-      'mdb.showMCPAutoStartPrompt': false,
+      // No MCP auto-start prompt; a test that needs it can set 'prompt'.
+      'mdb.mcp.server': 'autoStartDisabled',
       'mdb.showOverviewPageAfterInstall': false,
       // Use custom (DOM) dialogs so tests can drive the "save changes?" prompt.
       'window.dialogStyle': 'custom',
