@@ -1,4 +1,3 @@
-/* eslint-disable no-empty-pattern */
 // Regression tests for connection tree item ids. VS Code identifies tree items
 // by id; when every tree refresh gave connections a new id, a context menu
 // opened before a refresh ran its command without the tree item ("Cannot read
@@ -43,7 +42,8 @@ test.beforeAll(async function () {
   });
 });
 
-test.afterEach(async function ({}, testInfo) {
+test.afterEach(async function () {
+  const testInfo = test.info();
   if (testInfo.status !== testInfo.expectedStatus && page) {
     await page.screenshot({ path: testInfo.outputPath('failure.png') });
   }
