@@ -79,6 +79,7 @@ export default class ConnectionTreeItem
     cacheIsUpToDate,
     childrenCache,
     source,
+    treeItemId,
   }: {
     connectionId: string;
     collapsibleState: vscode.TreeItemCollapsibleState;
@@ -89,6 +90,8 @@ export default class ConnectionTreeItem
       [key: string]: DatabaseTreeItem | StreamProcessorTreeItem;
     }; // Existing cache.
     source: ConnectionSource;
+    /** Reuse an existing tree item id; a new one is generated when omitted. */
+    treeItemId?: string;
   }) {
     super(
       connectionController.getSavedConnectionName(connectionId),
@@ -111,9 +114,12 @@ export default class ConnectionTreeItem
     this._childrenCache = childrenCache;
     this.cacheIsUpToDate = cacheIsUpToDate;
 
-    // Create a unique id to ensure the tree updates the expanded property.
-    // (Without an id it treats this tree item like a previous tree item with the same label).
-    this.id = `${connectionId}-${Date.now()}`;
+    // VS Code keeps its own expanded state per tree item id and ignores
+    // `collapsibleState` for an id it has already seen, so a new id is needed
+    // to force a state (e.g. auto-expand on connect). The tree controller
+    // passes the previous id back when the state is unchanged: a fresh id on
+    // every refresh would invalidate open context menus and the selection.
+    this.id = treeItemId ?? `${connectionId}-${Date.now()}`;
 
     this.tooltip = connectionController.getSavedConnectionName(
       this.connectionId,

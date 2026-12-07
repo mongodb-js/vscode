@@ -216,6 +216,21 @@ export default class ExplorerTreeController implements vscode.TreeDataProvider<v
     };
   }
 
+  /**
+   * The state VS Code currently shows for a connection item: the state it was
+   * created with, updated by the user expanding or collapsing it.
+   */
+  private _getDisplayedCollapsibleState(
+    treeItem: ConnectionTreeItem,
+  ): vscode.TreeItemCollapsibleState {
+    if (treeItem.collapsibleState === vscode.TreeItemCollapsibleState.None) {
+      return vscode.TreeItemCollapsibleState.None;
+    }
+    return treeItem.isExpanded
+      ? vscode.TreeItemCollapsibleState.Expanded
+      : vscode.TreeItemCollapsibleState.Collapsed;
+  }
+
   getChildren(element?: any): Thenable<any[]> {
     // When no element is present we are at the root.
     if (!element) {
@@ -227,8 +242,17 @@ export default class ExplorerTreeController implements vscode.TreeDataProvider<v
       connections.forEach((connection) => {
         const { collapsibleState, isExpanded } =
           this._getConnectionExpandedState(connection, pastConnectionTreeItems);
+        const pastTreeItem = pastConnectionTreeItems[connection.id];
 
         this._connectionTreeItems[connection.id] = new ConnectionTreeItem({
+          // Keep the id while the state VS Code shows is the one we want, so
+          // refreshes don't invalidate open context menus or the selection.
+          treeItemId:
+            pastTreeItem &&
+            this._getDisplayedCollapsibleState(pastTreeItem) ===
+              collapsibleState
+              ? pastTreeItem.id
+              : undefined,
           connectionId: connection.id,
           collapsibleState,
           isExpanded,
