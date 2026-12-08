@@ -14,6 +14,7 @@ import {
   waitForExtensionReady,
   executeCommand,
   createAndRunPlayground,
+  closeAllEditors,
   getEditorText,
   copyExtensionLogs,
   updateUserSetting,
@@ -309,5 +310,62 @@ test('Launch Shell > connect via SSL', async () => {
   );
   expect(normalize(params.get('tlsCertificateKeyFile'))).toBe(
     normalize(path.join(certsDir, 'client.pem')),
+  );
+});
+
+// Failure cases. The form keeps its modal open and reports an error when the
+// connection fails. They use the connection string input (a short server
+// selection timeout keeps them fast) and run last: a failed connect from the
+// form can leave a saved connection behind and drops the active one.
+async function expectFormConnectFails(
+  connectionString: string,
+  expectedError: RegExp,
+): Promise<void> {
+  // Opening the overview again would add a second webview to the open one.
+  await closeAllEditors(page);
+  await executeCommand(page, 'MongoDB: Open Overview Page');
+  const frame = formFrame();
+  await frame.getByLabel('Open connection form').click();
+  await expect(frame.getByTestId('connection-form-modal')).toBeVisible();
+
+  // The field starts with a default value that `fill` appends to; clear it.
+  const input = frame.getByTestId('connectionString');
+  await input.click();
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.press('Backspace');
+  await input.fill(connectionString);
+  await expect(input).toHaveValue(connectionString);
+  await frame.getByRole('button', { name: 'Save & Connect' }).click();
+
+  const error = frame.getByTestId('connection-error-summary');
+  await expect(error).toBeVisible({ timeout: 30_000 });
+  await expect(error).toContainText(expectedError);
+  await expect(frame.getByTestId('connection-form-modal')).toBeVisible();
+  await expect(
+    page
+      .locator('.monaco-list-row', { hasText: HOST_PORT })
+      .filter({ hasText: CONNECTED }),
+  ).toHaveCount(0);
+
+  // The form has no Cancel button; Escape closes the modal.
+  await frame.getByTestId('connectionString').press('Escape');
+  await expect(frame.getByTestId('connection-form-modal')).toBeHidden();
+}
+
+test('Connection form > fails with TLS on but without the CA file', async () => {
+  // Start disconnected, so a connected row afterwards would mean the failed
+  // attempt connected anyway (the earlier tests left the connection active).
+  await executeCommand(page, 'MongoDB: Disconnect');
+  // The server certificate is self-signed, so it can't be verified.
+  await expectFormConnectFails(
+    `mongodb://${HOST_PORT}/?tls=true&serverSelectionTimeoutMS=3000`,
+    /issuer certificate/,
+  );
+});
+
+test('Connection form > fails without TLS against a TLS-only server', async () => {
+  await expectFormConnectFails(
+    `mongodb://${HOST_PORT}/?serverSelectionTimeoutMS=3000`,
+    /connection <monitor> to .* closed/,
   );
 });
