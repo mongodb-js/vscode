@@ -5,6 +5,7 @@ import type { ConnectionOptions } from '@mongodb-js/mongodb-data-service';
 import {
   sendConnectToExtension,
   sendCancelConnectToExtension,
+  sendConnectionFormReadyToExtension,
   sendFormOpenedToExtension,
   sendEditConnectionToExtension,
   sendOpenFileChooserToExtension,
@@ -195,6 +196,7 @@ export default function useConnectionForm(): {
       }
     };
     window.addEventListener('message', handleConnectResultResponse);
+    sendConnectionFormReadyToExtension();
     return (): void => {
       window.removeEventListener('message', handleConnectResultResponse);
     };

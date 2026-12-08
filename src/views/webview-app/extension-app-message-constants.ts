@@ -28,6 +28,7 @@ export const MessageType = {
   cancelConnect: 'CANCEL_CONNECT',
   connectResult: 'CONNECT_RESULT',
   connectionFormOpened: 'CONNECTION_FORM_OPENED',
+  connectionFormReady: 'CONNECTION_FORM_READY',
   openFileChooser: 'OPEN_FILE_CHOOSER',
   openFileChooserResult: 'OPEN_FILE_CHOOSER_RESULT',
   connectionStatusMessage: 'CONNECTION_STATUS_MESSAGE',
@@ -54,6 +55,10 @@ export interface CreateNewPlaygroundMessage extends BasicWebviewMessage {
 
 export interface ConnectionFormOpenedMessage extends BasicWebviewMessage {
   command: typeof MessageType.connectionFormOpened;
+}
+
+export interface ConnectionFormReadyMessage extends BasicWebviewMessage {
+  command: typeof MessageType.connectionFormReady;
 }
 
 export interface ConnectionStatusMessage extends BasicWebviewMessage {
@@ -146,6 +151,7 @@ export type MessageFromWebviewToExtension =
   | ConnectMessage
   | CancelConnectMessage
   | ConnectionFormOpenedMessage
+  | ConnectionFormReadyMessage
   | CreateNewPlaygroundMessage
   | GetConnectionStatusMessage
   | LinkClickedMessage

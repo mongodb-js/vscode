@@ -565,6 +565,67 @@ suite('Webview Test Suite', function () {
     await testConnectionController.disconnect();
   });
 
+  suite('openEditConnection', function () {
+    const connection = {
+      id: 'pineapple',
+      name: 'Pineapple',
+      connectionOptions: { connectionString: 'mongodb://localhost' },
+    };
+    let postMessageStub: sinon.SinonStub;
+    let sendMessageFromWebview: (message: unknown) => Promise<void>;
+    let disposePanel: () => void;
+
+    beforeEach(function () {
+      postMessageStub = sandbox.stub().resolves(true);
+      sandbox.stub(vscode.window, 'createWebviewPanel').returns({
+        webview: {
+          html: '',
+          postMessage: postMessageStub,
+          onDidReceiveMessage: (callback): void => {
+            sendMessageFromWebview = callback;
+          },
+          asWebviewUri: sandbox.fake.returns(''),
+        },
+        onDidDispose: (callback): void => {
+          disposePanel = callback;
+        },
+      } as unknown as vscode.WebviewPanel);
+    });
+
+    test('posts the connection only after the form reports it is ready', async function () {
+      const opened = testWebviewController.openEditConnection({
+        connection,
+        context: mdbTestExtension.extensionContextStub,
+      });
+
+      // Give a fixed delay the chance to fire: nothing may be posted yet.
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      expect(postMessageStub).to.not.have.been.called;
+
+      await sendMessageFromWebview({
+        command: MessageType.connectionFormReady,
+      });
+      await opened;
+
+      expect(postMessageStub).to.have.been.calledOnceWithExactly({
+        command: MessageType.openEditConnection,
+        connection,
+      });
+    });
+
+    test('posts nothing when the panel is closed before the form is ready', async function () {
+      const opened = testWebviewController.openEditConnection({
+        connection,
+        context: mdbTestExtension.extensionContextStub,
+      });
+
+      disposePanel();
+      await opened;
+
+      expect(postMessageStub).to.not.have.been.called;
+    });
+  });
+
   test('connection form errors are shown as plain text', async function () {
     const showErrorMessageStub = sandbox.stub(
       vscode.window,
