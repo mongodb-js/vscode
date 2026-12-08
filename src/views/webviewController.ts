@@ -53,6 +53,12 @@ export default class WebviewController {
   _storageController: StorageController;
   _telemetryService: TelemetryService;
   _activeWebviewPanels: vscode.WebviewPanel[] = [];
+  // Resolves to true once a panel's form listens for messages, or to false
+  // when the panel is closed first.
+  _webviewReady = new WeakMap<
+    vscode.WebviewPanel,
+    { ready: Promise<boolean>; markReady: (isReady: boolean) => void }
+  >();
   _themeChangedSubscription: vscode.Disposable;
 
   constructor({
@@ -233,6 +239,9 @@ export default class WebviewController {
           ExtensionCommand.mdbCreatePlaygroundFromOverviewPage,
         );
         return;
+      case MessageType.connectionFormReady:
+        this._webviewReady.get(panel)?.markReady(true);
+        return;
       case MessageType.connectionFormOpened:
         // If the connection string input is open we want to close it
         // when the user opens the form.
@@ -330,8 +339,10 @@ export default class WebviewController {
   }): Promise<void> => {
     const webviewPanel = this.openWebview(context);
 
-    // Wait for the panel to open.
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    // A message posted before the form listens is lost.
+    if (!(await this._webviewReady.get(webviewPanel)?.ready)) {
+      return;
+    }
     this._telemetryService.track(new OpenEditConnectionTelemetryEvent());
 
     void webviewPanel.webview.postMessage({
@@ -353,7 +364,16 @@ export default class WebviewController {
       iconName: 'leaf.svg',
     });
 
-    panel.onDidDispose(() => this.onWebviewPanelClosed(panel));
+    let markReady: (isReady: boolean) => void = () => {};
+    const ready = new Promise<boolean>((resolve) => {
+      markReady = resolve;
+    });
+    this._webviewReady.set(panel, { ready, markReady });
+
+    panel.onDidDispose(() => {
+      markReady(false);
+      this.onWebviewPanelClosed(panel);
+    });
     this._activeWebviewPanels.push(panel);
 
     const telemetryUserIdentity = this._storageController.getUserIdentity();

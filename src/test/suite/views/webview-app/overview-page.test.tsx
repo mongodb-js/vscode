@@ -119,6 +119,14 @@ describe('OverviewPage test suite', function () {
       expect(screen.queryByTestId(connectionFormTestId)).to.not.exist;
     });
 
+    it('tells the extension the form is ready to receive messages', function () {
+      const postMessageSpy = sinon.spy(getVSCodeApi(), 'postMessage');
+      render(<OverviewPage />);
+      expect(postMessageSpy).to.have.been.calledWith({
+        command: MessageType.connectionFormReady,
+      });
+    });
+
     it('should handle editing a connection', async function () {
       render(<OverviewPage />);
 

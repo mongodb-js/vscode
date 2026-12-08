@@ -61,6 +61,14 @@ export const sendFormOpenedToExtension = (): void => {
   });
 };
 
+// Sent once the webview listens for messages from the extension, such as the
+// request to open the form for editing a connection.
+export const sendConnectionFormReadyToExtension = (): void => {
+  getVSCodeApi().postMessage({
+    command: MessageType.connectionFormReady,
+  });
+};
+
 export const renameActiveConnection = (): void => {
   getVSCodeApi().postMessage({
     command: MessageType.renameActiveConnection,
