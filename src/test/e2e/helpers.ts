@@ -228,7 +228,8 @@ export async function launchVSCode(): Promise<ElectronApplication> {
       'workbench.welcomePage.walkthroughs.openOnInstall': false,
       'telemetry.telemetryLevel': 'off',
       'mdb.confirmRunAll': false,
-      'mdb.showMCPAutoStartPrompt': false,
+      // No MCP auto-start prompt; a test that needs it can set 'prompt'.
+      'mdb.mcp.server': 'autoStartDisabled',
       'mdb.showOverviewPageAfterInstall': false,
       // Use custom (DOM) dialogs so tests can drive the "save changes?" prompt.
       'window.dialogStyle': 'custom',
@@ -544,6 +545,50 @@ export function updateUserSetting(key: string, value: unknown): unknown {
   }
   fs.writeFileSync(USER_SETTINGS_PATH, JSON.stringify(settings));
   return previous;
+}
+
+/**
+ * Put a fake `mongosh` first on PATH (picked up by VS Code's terminals). It
+ * records its first argument, the connection string, in `outFile`. Call after
+ * `launchVSCode`, which rewrites settings.json. Remove `binDir` when done.
+ */
+export function installFakeMongosh(): { binDir: string; outFile: string } {
+  const binDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fake-mongosh-'));
+  const outFile = path.join(binDir, 'argv.txt');
+  if (process.platform === 'win32') {
+    fs.writeFileSync(
+      path.join(binDir, 'mongosh.cmd'),
+      '@echo off\r\necho %*>"%MDB_FAKE_MONGOSH_OUT%"\r\n',
+    );
+  } else {
+    const bin = path.join(binDir, 'mongosh');
+    fs.writeFileSync(
+      bin,
+      '#!/bin/sh\nprintf \'%s\' "$1" > "$MDB_FAKE_MONGOSH_OUT"\n',
+    );
+    fs.chmodSync(bin, 0o755);
+  }
+
+  const key = {
+    win32: 'windows',
+    darwin: 'osx',
+    linux: 'linux',
+  }[process.platform as 'win32' | 'darwin' | 'linux'];
+  // Run the terminal with cmd.exe on Windows and /bin/sh elsewhere.
+  updateUserSetting(`terminal.integrated.profiles.${key}`, {
+    'e2e-shell': {
+      path:
+        process.platform === 'win32'
+          ? (process.env.ComSpec ?? 'C:\\Windows\\System32\\cmd.exe')
+          : '/bin/sh',
+    },
+  });
+  updateUserSetting(`terminal.integrated.defaultProfile.${key}`, 'e2e-shell');
+  updateUserSetting(`terminal.integrated.env.${key}`, {
+    PATH: `${binDir}${path.delimiter}\${env:PATH}`,
+    MDB_FAKE_MONGOSH_OUT: outFile,
+  });
+  return { binDir, outFile };
 }
 
 export async function getEditorText(

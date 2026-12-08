@@ -104,6 +104,9 @@ test('a document with all BSON types survives an edit round trip', async () => {
     await expand(tree(`localhost:${TEST_DATABASE_PORT}`), tree(TEST_DB_NAME));
     await expand(tree(TEST_DB_NAME), collectionRow);
     await expand(collectionRow, documentsRow);
+    // Expanding the collection loads its document count and then refreshes
+    // the tree. Wait for the count so the menu isn't opened mid-refresh.
+    await expect(documentsRow.first()).toContainText(/Documents\s*1/);
 
     // Open the collection in the data browser.
     await documentsRow.first().click({ button: 'right' });
