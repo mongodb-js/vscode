@@ -182,6 +182,40 @@ describe('OverviewPage test suite', function () {
       });
     });
 
+    it('can switch on editing the connection string of a saved connection', async function () {
+      render(<OverviewPage />);
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', {
+            data: {
+              command: MessageType.openEditConnection,
+              connection: {
+                id: 'pear',
+                name: 'pineapple',
+                connectionOptions: {
+                  connectionString: 'mongodb://localhost:27099',
+                },
+              },
+            },
+          }),
+        );
+      });
+
+      // Switching it on asks for confirmation first.
+      await userEvent.click(
+        screen.getByRole('switch', { name: 'Edit Connection String' }),
+      );
+      await userEvent.click(
+        await screen.findByRole('button', { name: 'Confirm' }),
+      );
+
+      expect(
+        screen
+          .getByRole('switch', { name: 'Edit Connection String' })
+          .getAttribute('aria-checked'),
+      ).to.equal('true');
+    });
+
     it('should not display results from other connection attempts', async function () {
       render(<OverviewPage />);
       await userEvent.click(screen.getByTestId('open-connection-form-button'));
