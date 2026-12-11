@@ -204,6 +204,13 @@ module.exports = (env, argv) => {
     },
     resolve: {
       ...webviewBase.resolve,
+      alias: {
+        ...webviewBase.resolve.alias,
+        // compass-components re-exports a hook that parses in a Node.js worker
+        // (`node:url`, `./web-worker.js`). The webview doesn't use it.
+        // `/stringify` is still bundled.
+        '@mongodb-js/shell-bson-parser$': false,
+      },
       extensions: ['.js', '.ts', '.tsx', '.json'],
       // This is here to deal with some node.js code brought in by
       // @leafygreen/logo via @emotion/server:
