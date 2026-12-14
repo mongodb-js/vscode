@@ -87,6 +87,12 @@ test('a context menu action still gets its connection after a tree refresh', asy
 });
 
 test('a selected connection stays selected after a tree refresh', async () => {
+  // Wait for the previous test's preset restore to reload the connections.
+  // A refresh while the reload is still running rebuilds the row with a new
+  // id, which drops the selection.
+  await expect(
+    page.getByRole('treeitem', { name: /^menu-refresh-trigger/ }),
+  ).toHaveCount(0);
   await connectionRow().click();
   await expect(connectionRow()).toHaveAttribute('aria-selected', 'true');
 
