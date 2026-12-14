@@ -127,8 +127,13 @@ test('a connection that fails to connect is shown in the tree with the grey (ina
   await quickInput.fill(`mongodb://${hostPort}/?serverSelectionTimeoutMS=2000`);
   await page.keyboard.press('Enter');
 
-  await expect(row).toBeVisible({ timeout: 60_000 });
-  await expect(row).not.toContainText(/(?<!dis)connected/);
+  // The row is saved and shown while it is still connecting, with the same
+  // icon, so wait for the attempt to fail first.
+  await expect(
+    page.locator('.notification-list-item', { hasText: 'Unable to connect' }),
+  ).toBeVisible();
+  await expect(row).toBeVisible();
+  await expect(row).not.toContainText(/connecting|(?<!dis)connected/);
 
   // The grey leaf (connection-inactive.svg), not the green one.
   const icon = row.locator('.custom-view-tree-node-item-icon');
