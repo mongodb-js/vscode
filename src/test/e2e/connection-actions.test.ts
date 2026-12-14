@@ -70,9 +70,7 @@ test.afterAll(async function () {
 test('can edit a connection: the form is prefilled and saving reconnects with the new options', async () => {
   const hostPort = `localhost:${TEST_DATABASE_PORT}`;
   await connectToMongoDB(page);
-  await expect(connectionRow(hostPort)).toContainText(CONNECTED, {
-    timeout: 30_000,
-  });
+  await expect(connectionRow(hostPort)).toContainText(CONNECTED);
 
   // Edit opens the form in a new webview; close others so it is the only one.
   await closeAllEditors(page);
@@ -109,9 +107,7 @@ test('can edit a connection: the form is prefilled and saving reconnects with th
       name: new RegExp(`^localhost:${TEST_DATABASE_PORT}`),
     }),
   ).toHaveCount(1);
-  await expect(connectionRow(hostPort)).toContainText(CONNECTED, {
-    timeout: 30_000,
-  });
+  await expect(connectionRow(hostPort)).toContainText(CONNECTED);
 
   // The server sees the extension connected with the new appName.
   const { MongoClient } = await import('mongodb');
@@ -129,7 +125,6 @@ test('can edit a connection: the form is prefilled and saving reconnects with th
               ])
               .toArray()
           ).length,
-        { timeout: 30_000 },
       )
       .toBeGreaterThan(0);
   } finally {
@@ -153,7 +148,7 @@ test('can rename a connection: the new name shows in the tree and survives a rel
     page.getByRole('tree', { name: 'Connections' }).getByRole('treeitem', {
       name: /^admin/,
     }),
-  ).toBeVisible({ timeout: 30_000 });
+  ).toBeVisible();
 
   await clickContextMenuEntry(
     connectionRow(`localhost:${TEST_DATABASE_PORT}`),
@@ -164,7 +159,7 @@ test('can rename a connection: the new name shows in the tree and survives a rel
   await quickInput.fill(newName);
   await page.keyboard.press('Enter');
 
-  await expect(connectionRow(newName)).toBeVisible({ timeout: 30_000 });
+  await expect(connectionRow(newName)).toBeVisible();
 
   // Reload the window: the saved connection keeps its new name.
   const reloaded = page.waitForEvent('domcontentloaded', { timeout: 60_000 });

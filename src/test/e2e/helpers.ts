@@ -474,9 +474,7 @@ export async function connectWithConnectionString(
   // Step 4: The command always saves a new connection, so wait for one more
   // row. Waiting for `rowText` alone passes at once if another connection
   // already has the same name.
-  await expect(connectionRows).toHaveCount(rowsBefore + 1, {
-    timeout: 30_000,
-  });
+  await expect(connectionRows).toHaveCount(rowsBefore + 1);
   await expect(connectionRows.filter({ hasText: rowText })).not.toHaveCount(0);
 }
 
@@ -672,7 +670,7 @@ export async function resetConnections(page: Page): Promise<void> {
     await dialog.getByRole('button', { name: 'Yes' }).click();
     await dialog.waitFor({ state: 'hidden', timeout: 10_000 });
 
-    await expect(rows).toHaveCount(before - 1, { timeout: 30_000 });
+    await expect(rows).toHaveCount(before - 1);
   }
 }
 

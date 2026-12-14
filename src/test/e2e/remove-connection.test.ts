@@ -66,7 +66,7 @@ test('can remove a connection with the command palette', async () => {
   });
   await confirmRemoval();
 
-  await expect(connectionRows()).toHaveCount(0, { timeout: 30_000 });
+  await expect(connectionRows()).toHaveCount(0);
   await expect(page.getByText('No connections found.')).toBeVisible();
 });
 
@@ -78,13 +78,13 @@ test('can remove a connection from its context menu', async () => {
     `mongodb://localhost:${TEST_DATABASE_PORT}/?appName=second`,
     `localhost:${TEST_DATABASE_PORT}`,
   );
-  await expect(connectionRows()).toHaveCount(2, { timeout: 30_000 });
+  await expect(connectionRows()).toHaveCount(2);
   // Wait for the tree to settle: a right-click mid-refresh can hit another row.
   await expect(
     page.getByRole('tree', { name: 'Connections' }).getByRole('treeitem', {
       name: /^admin/,
     }),
-  ).toBeVisible({ timeout: 30_000 });
+  ).toBeVisible();
 
   // Both rows share a name; connecting the second disconnected the first, so
   // the connected row is the one to remove.
@@ -97,6 +97,6 @@ test('can remove a connection from its context menu', async () => {
   await page.keyboard.press('Enter');
   await confirmRemoval();
 
-  await expect(connectionRows()).toHaveCount(1, { timeout: 30_000 });
+  await expect(connectionRows()).toHaveCount(1);
   await expect(connectionRows().first()).not.toContainText(connected);
 });

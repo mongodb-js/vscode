@@ -65,32 +65,26 @@ test('a connected connection shows databases, collections and documents in the t
   await connectToMongoDB(page);
 
   // Databases: the seeded one is listed next to the system databases.
-  await expect(item(/^localhost:\d+/)).toContainText(/(?<!dis)connected/, {
-    timeout: 30_000,
-  });
+  await expect(item(/^localhost:\d+/)).toContainText(/(?<!dis)connected/);
   for (const db of ['admin', 'config', 'local', TEST_DB_NAME]) {
     await expect(item(new RegExp(`^${db},`))).toBeVisible();
   }
 
   // Collections: expanding the database lists the seeded collection.
   await expand(new RegExp(`^${TEST_DB_NAME},`));
-  await expect(item(/^sales,/)).toBeVisible({ timeout: 30_000 });
+  await expect(item(/^sales,/)).toBeVisible();
 
   // Expanding the collection shows its documents (with the count), schema
   // and indexes.
   await expand(/^sales,/);
-  await expect(item(/^Collection Documents - 8/)).toBeVisible({
-    timeout: 30_000,
-  });
+  await expect(item(/^Collection Documents - 8/)).toBeVisible();
   await expect(item(/^Derived Document Schema/)).toBeVisible();
   await expect(item(/^Collection Indexes/)).toBeVisible();
 
   // Documents: opening the "Documents" item shows the seeded documents.
   await item(/^Collection Documents - 8/).click();
   const { frameLocator } = await getDataBrowserContent(page);
-  await expect(frameLocator.getByText('1-8 of 8')).toBeVisible({
-    timeout: 30_000,
-  });
+  await expect(frameLocator.getByText('1-8 of 8')).toBeVisible();
   await expect(frameLocator.getByText("'widget'").first()).toBeVisible();
   await expect(frameLocator.getByText("'thingamajig'").first()).toBeVisible();
 });
@@ -129,7 +123,7 @@ test("a collection's schema is shown in the tree view", async () => {
     /^region - String/,
     /^tags - Array/,
   ]) {
-    await expect(item(field)).toBeVisible({ timeout: 30_000 });
+    await expect(item(field)).toBeVisible();
   }
 });
 
@@ -170,9 +164,7 @@ test("can switch between connections and see each one's databases", async () => 
 
     // 1. First connection: its databases are shown.
     await connectToMongoDB(page);
-    await expect(connection(TEST_DATABASE_PORT)).toContainText(connected, {
-      timeout: 30_000,
-    });
+    await expect(connection(TEST_DATABASE_PORT)).toContainText(connected);
     await expect(item(new RegExp(`^${TEST_DB_NAME},`))).toBeVisible();
     await expect(item(new RegExp(`^${SECOND_DB_NAME},`))).toHaveCount(0);
 
@@ -182,25 +174,17 @@ test("can switch between connections and see each one's databases", async () => 
       `mongodb://localhost:${SECOND_PORT}`,
       `localhost:${SECOND_PORT}`,
     );
-    await expect(connection(SECOND_PORT)).toContainText(connected, {
-      timeout: 30_000,
-    });
+    await expect(connection(SECOND_PORT)).toContainText(connected);
     await expect(connection(TEST_DATABASE_PORT)).not.toContainText(connected);
-    await expect(item(new RegExp(`^${SECOND_DB_NAME},`))).toBeVisible({
-      timeout: 30_000,
-    });
+    await expect(item(new RegExp(`^${SECOND_DB_NAME},`))).toBeVisible();
     await expect(item(new RegExp(`^${TEST_DB_NAME},`))).toHaveCount(0);
 
     // 3. Switch back from the tree to the first, saved connection.
     await connection(TEST_DATABASE_PORT).click();
     await page.keyboard.press('ArrowRight');
-    await expect(connection(TEST_DATABASE_PORT)).toContainText(connected, {
-      timeout: 30_000,
-    });
+    await expect(connection(TEST_DATABASE_PORT)).toContainText(connected);
     await expect(connection(SECOND_PORT)).not.toContainText(connected);
-    await expect(item(new RegExp(`^${TEST_DB_NAME},`))).toBeVisible({
-      timeout: 30_000,
-    });
+    await expect(item(new RegExp(`^${TEST_DB_NAME},`))).toBeVisible();
     await expect(item(new RegExp(`^${SECOND_DB_NAME},`))).toHaveCount(0);
   } finally {
     await second.close();
@@ -243,11 +227,11 @@ test('can copy a connection string from the connection context menu', async () =
 
   // Connected connection.
   await connectToMongoDB(page);
-  await expect(row).toContainText(connected, { timeout: 30_000 });
+  await expect(row).toContainText(connected);
   expectIsConnectionString(await copyViaContextMenu());
 
   // Disconnected connection (the menu entry exists there too).
   await executeCommand(page, 'MongoDB: Disconnect');
-  await expect(row).not.toContainText(connected, { timeout: 30_000 });
+  await expect(row).not.toContainText(connected);
   expectIsConnectionString(await copyViaContextMenu());
 });

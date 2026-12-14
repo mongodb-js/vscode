@@ -226,14 +226,6 @@ module.exports = (env, argv) => {
     module: {
       rules: [
         {
-          test: /\.mjs$/,
-          include: /node_modules/,
-          type: 'javascript/auto',
-          resolve: {
-            fullySpecified: false,
-          },
-        },
-        {
           test: /\.(ts|tsx)$/,
           loader: 'ts-loader',
           exclude: /node_modules/,
@@ -251,7 +243,7 @@ module.exports = (env, argv) => {
       // by @leafygreen/logo via @emotion/server:
       new webpack.ProvidePlugin({
         Buffer: ['buffer', 'Buffer'],
-        process: 'process/browser',
+        process: 'process/browser.js',
       }),
       // Copy VS Code codicons to dist for webview icon rendering
       new CopyWebpackPlugin({

@@ -59,12 +59,12 @@ test('saved connection persists across a reload and can be reconnected', async (
 
   // 1. Connect (this saves the connection).
   await connectToMongoDB(page);
-  await expect(row()).toContainText(connected, { timeout: 30_000 });
+  await expect(row()).toContainText(connected);
 
   // 2. Disconnect: the connection stays in the tree, no longer connected.
   await executeCommand(page, 'MongoDB: Disconnect');
   await expect(row()).toBeVisible();
-  await expect(row()).not.toContainText(connected, { timeout: 30_000 });
+  await expect(row()).not.toContainText(connected);
 
   // 3. Reload the window: the saved connection must still be listed.
   // Register the wait first so it can't resolve against the old document.

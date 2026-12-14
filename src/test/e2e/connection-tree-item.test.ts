@@ -32,9 +32,7 @@ test.beforeAll(async function () {
   page = await electronApp.firstWindow();
   await waitForExtensionReady(page);
   await connectToMongoDB(page);
-  await expect(connectionRow()).toContainText(/(?<!dis)connected/, {
-    timeout: 30_000,
-  });
+  await expect(connectionRow()).toContainText(/(?<!dis)connected/);
 });
 
 test.afterEach(async function () {
@@ -71,7 +69,7 @@ test('a context menu action still gets its connection after a tree refresh', asy
   try {
     await expect(
       page.getByRole('treeitem', { name: /^menu-refresh-trigger/ }),
-    ).toBeVisible({ timeout: 30_000 });
+    ).toBeVisible();
     await expect(copyItem).toBeVisible();
 
     // A mouse click only highlights the item in this menu; Enter runs it.
@@ -101,7 +99,7 @@ test('a selected connection stays selected after a tree refresh', async () => {
   try {
     await expect(
       page.getByRole('treeitem', { name: /^selection-refresh-trigger/ }),
-    ).toBeVisible({ timeout: 30_000 });
+    ).toBeVisible();
     await expect(connectionRow()).toHaveAttribute('aria-selected', 'true');
   } finally {
     updateUserSetting('mdb.presetConnections', previous);
