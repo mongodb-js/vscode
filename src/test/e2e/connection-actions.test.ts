@@ -1,4 +1,3 @@
-/* eslint-disable no-empty-pattern */
 // Connection context menu actions: edit and rename.
 import {
   test,

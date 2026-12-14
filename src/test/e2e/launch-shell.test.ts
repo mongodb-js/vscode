@@ -31,7 +31,6 @@ test.beforeAll(async function () {
   await waitForExtensionReady(page);
 });
 
-// eslint-disable-next-line no-empty-pattern
 test.afterEach(async function ({}, testInfo) {
   if (testInfo.status !== testInfo.expectedStatus && page) {
     await page.screenshot({ path: testInfo.outputPath('failure.png') });

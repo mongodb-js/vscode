@@ -1,4 +1,3 @@
-/* eslint-disable no-empty-pattern */
 import {
   test,
   expect,

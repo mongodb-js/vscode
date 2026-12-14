@@ -81,4 +81,11 @@ export default defineConfig([
       'no-console': 0,
     },
   },
+  {
+    files: ['src/test/e2e/**/*.ts'],
+    rules: {
+      // Playwright hooks take fixtures first, as `({}, testInfo)` when unused.
+      'no-empty-pattern': 0,
+    },
+  },
 ]);

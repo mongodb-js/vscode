@@ -1,4 +1,3 @@
-/* eslint-disable no-empty-pattern */
 // Manual-test matrix: "Connect on Windows" (saved connection). Runs on every
 // OS in CI, so it also covers Windows: a connection made once is saved,
 // survives a window reload, and can be connected to again from the tree.
