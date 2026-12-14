@@ -111,6 +111,10 @@ test("a collection's schema is shown in the tree view", async () => {
   };
   await expand(new RegExp(`^${TEST_DB_NAME},`));
   await expand(/^sales,/);
+  // Expanding the collection refreshes the tree once the document count
+  // loads, which replaces the Schema item. Expanding the old item before
+  // that leaves the new one collapsed with no fields.
+  await expect(item(/^Collection Documents - 8/)).toBeVisible();
   await expand(/^Derived Document Schema/);
 
   // Every field of the seeded documents is listed with its type.
@@ -211,13 +215,10 @@ test('can copy a connection string from the connection context menu', async () =
       .getByRole('menuitem', { name: 'Copy Connection String' })
       .hover();
     await page.keyboard.press('Enter');
-    await expect
-      .poll(
-        () => electronApp.evaluate(({ clipboard }) => clipboard.readText()),
-        { timeout: 10_000 },
-      )
-      .not.toBe('not-a-connection-string');
-    return electronApp.evaluate(({ clipboard }) => clipboard.readText());
+    const readClipboard = (): Promise<string> =>
+      electronApp.evaluate(({ clipboard }) => clipboard.readText());
+    await expect.poll(readClipboard, { timeout: 10_000 }).toMatch(/^mongodb:/);
+    return readClipboard();
   };
   const expectIsConnectionString = (copied: string): void => {
     const url = new URL(copied);
