@@ -157,4 +157,14 @@ ignore:
           the latest release (4.0.7) is also affected.
         expires: 2027-03-02T00:00:00.000Z
         created: 2026-12-02T00:00:00.000Z
+  SNYK-JS-DIFF-24169313:
+    - '*':
+        reason: >-
+          Not applicable: the vulnerable code is never called. The flaw is in
+          applyPatches() in diff@5.2.2, which is only a transitive dep of uvu
+          (via micromark in the compass-components markdown stack). Nothing in
+          src/ uses diff or applyPatch. No fixed version is published; the fix
+          is on master only.
+        expires: 2027-03-14T00:00:00.000Z
+        created: 2026-12-14T00:00:00.000Z
 patch: {}
