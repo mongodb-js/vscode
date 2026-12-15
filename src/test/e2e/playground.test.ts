@@ -1,4 +1,3 @@
-/* eslint-disable no-empty-pattern */
 import type { TestInfo } from '@playwright/test';
 import {
   test,
@@ -162,7 +161,7 @@ test('playground aggregation results appear in data browsing view', async () => 
 
   // Verify the correct number of document cards are rendered
   const cards = frameLocator.locator('[data-testid="monaco-viewer-container"]');
-  await expect(cards).toHaveCount(3, { timeout: 30_000 });
+  await expect(cards).toHaveCount(3);
 
   // Verify each expected item appears in its own document card
   // and that the filtered-out item does not appear

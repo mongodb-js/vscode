@@ -219,9 +219,7 @@ test('Connection form > connect via SSL with a CA file and client certificate', 
 
 test('Saved connection > reconnect via SSL after a reload', async () => {
   await executeCommand(page, 'MongoDB: Disconnect');
-  await expect(connectionRow()).not.toContainText(CONNECTED, {
-    timeout: 30_000,
-  });
+  await expect(connectionRow()).not.toContainText(CONNECTED);
 
   // Reload the window: the saved connection, with its certificate paths, must
   // still be there. Register the wait first so it can't resolve against the
@@ -286,7 +284,7 @@ test('Launch Shell > connect via SSL', async () => {
   await page.getByRole('button', { name: 'Launch Shell' }).click();
   await expect(
     page.getByRole('textbox', { name: /Terminal \d+, MongoDB Shell/ }),
-  ).toBeVisible({ timeout: 30_000 });
+  ).toBeVisible();
 
   // mongosh gets the connection string with the certificate file paths (the
   // Windows recorder's quotes and newline are trimmed; paths are URL-encoded).
@@ -295,10 +293,7 @@ test('Launch Shell > connect via SSL', async () => {
       ? fs.readFileSync(fakeMongosh.outFile, 'utf-8').replace(/"/g, '').trim()
       : '';
   await expect
-    .poll(recorded, {
-      timeout: 30_000,
-      message: 'fake mongosh was never invoked',
-    })
+    .poll(recorded, { message: 'fake mongosh was never invoked' })
     .not.toBe('');
   const params = new URL(recorded()).searchParams;
   // Windows paths are case-insensitive; the file dialog lowercases the drive.
@@ -335,7 +330,7 @@ async function expectFormConnectFails(connectionString: string): Promise<void> {
   await frame.getByRole('button', { name: 'Save & Connect' }).click();
 
   const error = frame.getByTestId('connection-error-summary');
-  await expect(error).toBeVisible({ timeout: 30_000 });
+  await expect(error).toBeVisible();
   // The wording differs per OS, so only rule out a malformed connection string.
   await expect(error).not.toContainText(/parse|invalid connection string/i);
   await expect(frame.getByTestId('connection-form-modal')).toBeVisible();

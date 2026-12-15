@@ -31,7 +31,6 @@ test.beforeAll(async function () {
   await waitForExtensionReady(page);
 });
 
-// eslint-disable-next-line no-empty-pattern
 test.afterEach(async function ({}, testInfo) {
   if (testInfo.status !== testInfo.expectedStatus && page) {
     await page.screenshot({ path: testInfo.outputPath('failure.png') });
@@ -53,7 +52,7 @@ test('launch shell passes the active connection string to mongosh', async () => 
         hasText: `localhost:${TEST_DATABASE_PORT}`,
       })
       .first(),
-  ).toContainText(/(?<!dis)connected/, { timeout: 30_000 });
+  ).toContainText(/(?<!dis)connected/);
 
   await executeCommand(page, 'MongoDB: Launch MongoDB Shell', {
     waitForClose: false,
@@ -65,7 +64,7 @@ test('launch shell passes the active connection string to mongosh', async () => 
   // A terminal named "MongoDB Shell" is opened...
   await expect(
     page.getByRole('textbox', { name: /Terminal \d+, MongoDB Shell/ }),
-  ).toBeVisible({ timeout: 30_000 });
+  ).toBeVisible();
 
   // ...and mongosh was started with the complete expanded connection string
   // (anchored; the Windows recorder's quotes and trailing newline are trimmed).
@@ -75,7 +74,7 @@ test('launch shell passes the active connection string to mongosh', async () => 
         fs.existsSync(outFile)
           ? fs.readFileSync(outFile, 'utf-8').replace(/"/g, '').trim()
           : '',
-      { timeout: 30_000, message: 'fake mongosh was never invoked' },
+      { message: 'fake mongosh was never invoked' },
     )
     .toMatch(
       new RegExp(

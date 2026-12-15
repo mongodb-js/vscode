@@ -204,6 +204,13 @@ module.exports = (env, argv) => {
     },
     resolve: {
       ...webviewBase.resolve,
+      alias: {
+        ...webviewBase.resolve.alias,
+        // compass-components re-exports a hook that parses in a Node.js worker
+        // (`node:url`, `./web-worker.js`). The webview doesn't use it.
+        // `/stringify` is still bundled.
+        '@mongodb-js/shell-bson-parser$': false,
+      },
       extensions: ['.js', '.ts', '.tsx', '.json'],
       // This is here to deal with some node.js code brought in by
       // @leafygreen/logo via @emotion/server:
@@ -218,14 +225,6 @@ module.exports = (env, argv) => {
     },
     module: {
       rules: [
-        {
-          test: /\.mjs$/,
-          include: /node_modules/,
-          type: 'javascript/auto',
-          resolve: {
-            fullySpecified: false,
-          },
-        },
         {
           test: /\.(ts|tsx)$/,
           loader: 'ts-loader',
@@ -244,7 +243,7 @@ module.exports = (env, argv) => {
       // by @leafygreen/logo via @emotion/server:
       new webpack.ProvidePlugin({
         Buffer: ['buffer', 'Buffer'],
-        process: 'process/browser',
+        process: 'process/browser.js',
       }),
       // Copy VS Code codicons to dist for webview icon rendering
       new CopyWebpackPlugin({
