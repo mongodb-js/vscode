@@ -382,14 +382,15 @@ export async function executeCommand(
   const quickInput = page.locator('.quick-input-widget input[type="text"]');
   await quickInput.waitFor({ state: 'visible', timeout: 5_000 });
 
-  // Clear any existing text and type the command
-  await quickInput.fill('>' + command);
-
-  // Wait for matching commands to appear in the quick pick list
-  await page
-    .locator('.quick-input-list .monaco-list-row')
-    .first()
-    .waitFor({ state: 'visible', timeout: 5_000 });
+  // Type the command and wait until it is first in the list. Retry the
+  // typing: right after a window reload the palette can drop the text and
+  // keep showing its unfiltered "recently used" list.
+  const firstRow = page.locator('.quick-input-list .monaco-list-row').first();
+  await expect(async () => {
+    await quickInput.fill('>' + command);
+    await expect(quickInput).toHaveValue('>' + command, { timeout: 1_000 });
+    await expect(firstRow).toContainText(command, { timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
 
   // Take a screenshot to make it easier to debug test failures in CI
   const slug = command
@@ -399,10 +400,6 @@ export async function executeCommand(
   await page.screenshot({
     path: path.join('test-results', `command-${slug}.png`),
   });
-
-  // Verify the expected command is first in the list
-  const firstRow = page.locator('.quick-input-list .monaco-list-row').first();
-  await expect(firstRow).toContainText(command, { timeout: 5_000 });
 
   // Select the first matching item
   await page.keyboard.press('Enter');
