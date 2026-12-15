@@ -50,8 +50,8 @@ importers:
         specifier: ^4.7.0
         version: 4.7.0(monaco-editor@0.55.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@mongodb-js/compass-components':
-        specifier: ^1.70.2
-        version: 1.70.2(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
+        specifier: ^1.72.0
+        version: 1.72.0(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
       '@mongodb-js/connection-form':
         specifier: ^1.87.2
         version: 1.87.2(@aws-sdk/credential-providers@3.1042.0)(@mongodb-js/oidc-plugin@2.2.1)(@types/react@18.3.31)(bson@7.3.4)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
@@ -1785,18 +1785,13 @@ packages:
     peerDependencies:
       '@leafygreen-ui/leafygreen-provider': ^5.0.0 || ^4.0.0 || ^3.2.0
 
-  '@leafygreen-ui/form-field@4.0.9':
-    resolution: {integrity: sha512-lbFkP1Hh0cwUxPsatGjSCcDGt4nqDrJ5jWozwhljWbdQF74H9LG+HdVr9FALiLHeDm+47NbmTUQj+hOl4DD5aw==}
-    peerDependencies:
-      '@leafygreen-ui/leafygreen-provider': ^5.0.0 || ^4.0.0 || ^3.2.0
-
   '@leafygreen-ui/guide-cue@8.2.1':
     resolution: {integrity: sha512-bVoEQoVAkisLKEg70v9Ftsfibwi3fiTj+IpXXsD3T+u1gJB2XQkmOYqhDdSEPFdHvsKWOyR7fQMEmIhXHBUmoQ==}
     peerDependencies:
       '@leafygreen-ui/leafygreen-provider': ^5.0.0 || ^4.0.0 || ^3.2.0
 
-  '@leafygreen-ui/hooks@9.3.2':
-    resolution: {integrity: sha512-wWtWEzmcwvCoj5gfJgLsMK5jImMrPNZfw+tD/XcP1gbEJ3xEpCDYjlzPM6ULDJA7d9HK0Sl/+Zxxlndfq/r7bg==}
+  '@leafygreen-ui/hooks@9.3.3':
+    resolution: {integrity: sha512-sRNLGvlJSKPtj11vsj6QB28VCn9ZtdkFSqYp2r9wR9q8yPJQGWJ0fOsgDlP+61WNkyjl1MmL8beyuZXK9+BdOA==}
 
   '@leafygreen-ui/icon-button@17.1.6':
     resolution: {integrity: sha512-GFS9F9pY7blRaaxkPNbbIoHbNlOlk9PXLwRRwi8KDKfscYY19ptNSlno5utG970sWB/JHkmbnkka0IgIndt9kw==}
@@ -1808,11 +1803,6 @@ packages:
 
   '@leafygreen-ui/info-sprinkle@5.0.12':
     resolution: {integrity: sha512-VLmrHbtCx1ER/Z84BPQP7DQ49UB4zUmZ1Le5qCY0cqM/Ej61BKe3Wk1Em68iDmxVF9wZCG158D0sfHS5dxysnA==}
-    peerDependencies:
-      '@leafygreen-ui/leafygreen-provider': ^5.0.0 || ^4.0.0 || ^3.2.0
-
-  '@leafygreen-ui/inline-definition@9.2.1':
-    resolution: {integrity: sha512-AUDjEvyI9QizDSoew9uqjidoBJ8L88FWPhgzN+ixSo5B4EcwT7Ig52P82thfazdfb2RQUQz0/ajkEnoHFPLy9Q==}
     peerDependencies:
       '@leafygreen-ui/leafygreen-provider': ^5.0.0 || ^4.0.0 || ^3.2.0
 
@@ -1828,11 +1818,6 @@ packages:
 
   '@leafygreen-ui/leafygreen-provider@5.0.5':
     resolution: {integrity: sha512-RSc94eCB2qZuJsm/iO+vGFm7EQo/qB0O0a237tMa0G8xW4TOr+8qV0kHN3p8sruVUK3D4aO2beZvasYLgGxA3g==}
-
-  '@leafygreen-ui/lib@15.7.0':
-    resolution: {integrity: sha512-qHv7oN2uN7ywdG9lUN/ayFJzzgJELLgNxIo24m64Sl9c8gSWQeCW+NDj3ukoNVH7ME7QPoULseNd1fElonH8Vg==}
-    peerDependencies:
-      react: ^18.3.1
 
   '@leafygreen-ui/lib@15.7.1':
     resolution: {integrity: sha512-BUTecsvMA0sSsOPWFlQ8+uf9Fy/0Pr3hFY1AJOJ8k/51wsKlvA96y3Hz4qIFMUhhurZmxxTK+ddiNfdE+MoxDQ==}
@@ -2059,9 +2044,6 @@ packages:
       '@leafygreen-ui/leafygreen-provider': ^5.0.0 || ^4.0.0 || ^3.2.0
       '@lg-chat/leafygreen-chat-provider': ^6.0.0
 
-  '@lg-tools/test-harnesses@0.3.4':
-    resolution: {integrity: sha512-JfJj2LSMe5vTSDQoLxWUHx2r4wUgKqU1UrgqjvNYM7iebXE0JCE7RvLiEg5SnsRO8xXQbEMjgISErmCDR4DS7Q==}
-
   '@lg-tools/test-harnesses@0.3.5':
     resolution: {integrity: sha512-3NdrBTdpUf1uhhn15Mu/6RAp5bycY55vmQS3ZcCart37F4n6+5WXtFVMTcW0BPXOm/Vcy8CL9Y8sAKOLVByUZQ==}
 
@@ -2162,11 +2144,11 @@ packages:
     resolution: {integrity: sha512-NYcXgw3/P+mEe9dUMEJbEpSCxEKvqTfoHu/doGKaCaSSKjxTDUnybJDPyE3NksjmSK5XU++IoYudIuAFfYdzow==}
     engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
 
-  '@mongodb-js/compass-components@1.70.2':
-    resolution: {integrity: sha512-+KnOxp0/0ha108s7pqych88oqe3Od5erVrckmLQASMYsohrPBiwOZ//qlbEv1GcFtu7khmznuj1TmoGOTkIICw==}
+  '@mongodb-js/compass-components@1.72.0':
+    resolution: {integrity: sha512-ePwe+nDTCl4juvGlOdxWkDfE5qdpIq7//TMF9nkqTM/iU9bniDl0yqiZXGWdToGppuyJKSrebQNfUSzTMIK3DA==}
 
-  '@mongodb-js/compass-context-menu@0.3.19':
-    resolution: {integrity: sha512-5yCIn4rJmIcBZpOJ7rxF5PhRn3xhCasmOPpPFaEwcviQ3EY+ddtzawHtZnyAfAo/NBgf1jbkdCp10UfWDLlOWg==}
+  '@mongodb-js/compass-context-menu@0.4.0':
+    resolution: {integrity: sha512-37hchfK5ZAp4i5oox4pzUKti4BFY3PuKwphNL3wMY4jrn9svEezoACLLiAp7eixRco2qr36TBZdUXoHH6JCmzQ==}
 
   '@mongodb-js/compass-editor@0.72.2':
     resolution: {integrity: sha512-XemawyrXoBZt++6f5rs9E2M3sRpHQzuSCuOClv5jgpaqk41uSUgDsUkjrfmVcmm+/T1VnffdEU4BfxJVOAiQxw==}
@@ -2218,6 +2200,12 @@ packages:
   '@mongodb-js/eslint-plugin-devtools@0.3.7':
     resolution: {integrity: sha512-wgk/6AGGVWZkBLZgAkbt9yJxMKaMwNFxQP7z9/E6bAoiihHf/EvwLqMzJAlb7kPkdTCAc0pUt0BE8NqyRzmINA==}
 
+  '@mongodb-js/hadron-document@8.13.3':
+    resolution: {integrity: sha512-PPJ851aEuVWjx/iQ/DodUYZvYiRZ/Af0S4Eq99K9liTk9FFc7aBOtbEvbLHNqBpFSACtXcGCDCIAkqiDKdBuug==}
+
+  '@mongodb-js/hadron-type-checker@7.5.17':
+    resolution: {integrity: sha512-X+n/JvVnt5mI4vVY3RdWIMjSbLfuMXVVQJjcd0o2rD1HWV5m4wgTCpH1EpXY/K8BRSI6BERsyJy3FIlNijRN9w==}
+
   '@mongodb-js/mcp-metrics@1.13.0':
     resolution: {integrity: sha512-3S7LHHPjTGp6X8iGswnjQ7aRcynM7OmNdki2yT8HyaljZ57N1yJAGzllwXKPYedUQx7AyJIaLqdVVNEUsX59WA==}
 
@@ -2245,6 +2233,9 @@ packages:
 
   '@mongodb-js/mongodb-ns@3.2.11':
     resolution: {integrity: sha512-lorARorGUV+i9BY4tJhIBb/qoHc3IL4xphs/As6E0ddpnnCst0Z2aca7xrYL8JrgIWwoC6RmQAvEug/q3vr8Kg==}
+
+  '@mongodb-js/mongodb-query-util@2.6.17':
+    resolution: {integrity: sha512-Jk0JrFqHdkZiDKXGs8GMG9GvqNoWS4glBhBWsF9cI7Eqj4hRQxV6kssrKKvZkMhWX7cr29ITiWBOFVqaOiCqwg==}
 
   '@mongodb-js/mongodb-runner@6.12.2':
     resolution: {integrity: sha512-VJHhnHm7gaH3zaq9qhMbDe/WQ4fBI7nT7F5o3Db9Ku3rwofT/8KE8tWO2KOlmJkmvw20FKmV1OXNXfxZl5K6Gg==}
@@ -2290,12 +2281,22 @@ packages:
     peerDependencies:
       bson: ^7.3.2
 
+  '@mongodb-js/shell-bson-parser@2.2.9':
+    resolution: {integrity: sha512-e+ShLKaNIugjP6edjYdCKGHGhddyQ0DpTjcSJMKPI8z2qFa4He4zKwrYBY3JA0i8X7mlNtNHhy/wSycy9Q+NWg==}
+    peerDependencies:
+      bson: ^7.3.2
+
   '@mongodb-js/signing-utils@0.5.16':
     resolution: {integrity: sha512-jfOx3cxFTap9tT7ZJroGKb9mKmBXzAM3bD2NqVVV1zTfON9Dc0hVx6qHiELvf4DjEVgYJlfaIgPMZ00hrvqaNw==}
 
   '@mongodb-js/socksv5@0.0.11':
     resolution: {integrity: sha512-vA4OvtpE/A4dWBlnrkVN1HqwQSJeTdC16AyJ2Gd0jmUbqYDUkEogjkXDRZM0flM6ZD8PErlD4QHhXKC1c2uPNw==}
     engines: {node: '>=0.10.0'}
+
+  '@mongodb-js/structured-transfer@0.2.0':
+    resolution: {integrity: sha512-CKLeznY+5xj/YrlyqB0ac31c5T+y9Gl5RneKKFMZ4LlDYfO3TYuQ6TLO6ArkGfozdUmZXUdgY0gZ4krrL637hA==}
+    peerDependencies:
+      bson: ^7.3.2
 
   '@mongodb-js/ts-autocomplete@0.5.6':
     resolution: {integrity: sha512-ZiwpD2JvkKU4nliLmDfqBlgnhIvZrBL9m89vtut3NreoJKtkowshBXR6TSsGeBOy/A2S+fUeSJ5eOHH1dh/1iA==}
@@ -5042,12 +5043,6 @@ packages:
   graphemer@1.4.0:
     resolution: {integrity: sha512-EtKwoO6kxCL9WO5xipiHTZlSzBm7WLT627TqC/uVRd0HKmq8NXyebnNYxDoBi7wt8eTWrUrKXCOVaFq9x1kgag==}
 
-  hadron-document@8.12.3:
-    resolution: {integrity: sha512-5pT2HIRJnbrEoUE9juMsltFkE/buUrzWStq0CHds6WQ339KQu77qVuYVfF2YThuT5XxB61ZuDRT+hLOGV7zSVQ==}
-
-  hadron-type-checker@7.5.12:
-    resolution: {integrity: sha512-ZVvVl9Tl2fiWw2Q0iLRPZMIt3s763LUmC1tT3cZFEKT+636+czFBN6ztz6Bi9CKb7bMyCspXMaBKxsAjjcvcbQ==}
-
   hard-rejection@2.1.0:
     resolution: {integrity: sha512-VIZB+ibDhx7ObhAe7OVtoEbuP4h/MuOTHJ+J8h/eBXotJYl0fBgR72xDFCKgIh22OJZIOVNxBMWuhAr10r8HdA==}
     engines: {node: '>=6'}
@@ -6109,9 +6104,6 @@ packages:
     deprecated: This package is deprecated. Use @mongodb-js/shell-bson-parser instead.
     peerDependencies:
       bson: ^7.3.2
-
-  mongodb-query-util@2.6.12:
-    resolution: {integrity: sha512-BgWVk86wYeMWW2lLjivDHCriqh3RVZkjXEmLhVBSk7TSg/5dlRn6afyf7gLXDxJa0dK9XcamAC9bqTewaUGKZg==}
 
   mongodb-redact@1.4.11:
     resolution: {integrity: sha512-Q3UcgQi1AHiVryP1VVJmPh7uqaBzjtra6ERYKIeHmWYi/pmlK4eC+dEDQ287wsvbE5qtXIgcfV5eriRvs2tanw==}
@@ -9646,7 +9638,7 @@ snapshots:
   '@emotion/babel-plugin@11.13.5':
     dependencies:
       '@babel/helper-module-imports': 7.29.7
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       '@emotion/hash': 0.9.2
       '@emotion/memoize': 0.9.0
       '@emotion/serialize': 1.3.3
@@ -9687,7 +9679,7 @@ snapshots:
 
   '@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       '@emotion/babel-plugin': 11.13.5
       '@emotion/cache': 11.14.0
       '@emotion/serialize': 1.3.3
@@ -9722,7 +9714,7 @@ snapshots:
 
   '@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       '@emotion/babel-plugin': 11.13.5
       '@emotion/is-prop-valid': 1.4.0
       '@emotion/react': 11.14.0(@types/react@18.3.31)(react@18.3.1)
@@ -10005,7 +9997,7 @@ snapshots:
   '@leafygreen-ui/a11y@3.0.6(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -10015,7 +10007,7 @@ snapshots:
   '@leafygreen-ui/avatar@3.3.1(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10088,7 +10080,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/a11y': 3.0.6(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
@@ -10122,7 +10114,7 @@ snapshots:
       '@leafygreen-ui/a11y': 3.0.6(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10154,7 +10146,7 @@ snapshots:
       '@leafygreen-ui/chip': 4.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/form-field': 4.0.10(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/input-option': 4.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
@@ -10179,7 +10171,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10197,7 +10189,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10215,7 +10207,7 @@ snapshots:
 
   '@leafygreen-ui/descendants@3.1.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       lodash: 4.18.1
@@ -10228,7 +10220,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10262,25 +10254,10 @@ snapshots:
   '@leafygreen-ui/form-field@4.0.10(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
-      '@leafygreen-ui/palette': 5.0.3
-      '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/typography': 22.2.5(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
-      - react
-      - supports-color
-
-  '@leafygreen-ui/form-field@4.0.9(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
-    dependencies:
-      '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@leafygreen-ui/lib': 15.7.0(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
       '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/typography': 22.2.5(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
@@ -10294,7 +10271,7 @@ snapshots:
       '@leafygreen-ui/a11y': 3.0.6(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10313,7 +10290,7 @@ snapshots:
       - react-dom
       - supports-color
 
-  '@leafygreen-ui/hooks@9.3.2(@types/react@18.3.31)(react@18.3.1)':
+  '@leafygreen-ui/hooks@9.3.3(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
@@ -10342,7 +10319,7 @@ snapshots:
   '@leafygreen-ui/icon@14.9.1(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       lodash: 4.18.1
     transitivePeerDependencies:
       - '@types/react'
@@ -10355,20 +10332,6 @@ snapshots:
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
-      '@leafygreen-ui/palette': 5.0.3
-      '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/tooltip': 14.3.3(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
-      - react
-      - react-dom
-      - supports-color
-
-  '@leafygreen-ui/inline-definition@9.2.1(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
-    dependencies:
-      '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@leafygreen-ui/lib': 15.7.0(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
       '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/tooltip': 14.3.3(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10409,7 +10372,7 @@ snapshots:
 
   '@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       react-transition-group: 4.4.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     transitivePeerDependencies:
@@ -10417,11 +10380,6 @@ snapshots:
       - react
       - react-dom
       - supports-color
-
-  '@leafygreen-ui/lib@15.7.0(react@18.3.1)':
-    dependencies:
-      lodash: 4.18.1
-      react: 18.3.1
 
   '@leafygreen-ui/lib@15.7.1(react@18.3.1)':
     dependencies:
@@ -10472,7 +10430,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/descendants': 3.1.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/input-option': 4.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
@@ -10495,7 +10453,7 @@ snapshots:
   '@leafygreen-ui/modal@22.0.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10514,7 +10472,7 @@ snapshots:
   '@leafygreen-ui/pipeline@8.0.11(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10539,7 +10497,7 @@ snapshots:
     dependencies:
       '@floating-ui/react': 0.26.28(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/portal': 7.1.1(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10555,7 +10513,7 @@ snapshots:
 
   '@leafygreen-ui/portal@7.1.1(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
     transitivePeerDependencies:
@@ -10567,7 +10525,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/a11y': 3.0.6(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10585,7 +10543,7 @@ snapshots:
   '@leafygreen-ui/radio-box-group@15.0.12(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
@@ -10598,7 +10556,7 @@ snapshots:
   '@leafygreen-ui/radio-group@13.0.13(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
@@ -10631,7 +10589,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/a11y': 3.0.6(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/input-option': 4.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
@@ -10653,7 +10611,7 @@ snapshots:
   '@leafygreen-ui/segmented-control@11.1.1(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10672,17 +10630,17 @@ snapshots:
     dependencies:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/form-field': 4.0.9(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/form-field': 4.0.10(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/input-option': 4.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@leafygreen-ui/lib': 15.7.0(react@18.3.1)
+      '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
       '@leafygreen-ui/popover': 14.3.3(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/typography': 22.2.5(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@lg-tools/test-harnesses': 0.3.4
+      '@lg-tools/test-harnesses': 0.3.5
       '@types/react-is': 18.3.1
       lodash: 4.18.1
       polished: 4.3.1
@@ -10698,7 +10656,7 @@ snapshots:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/form-field': 4.0.10(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/input-option': 4.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10739,7 +10697,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10757,7 +10715,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/checkbox': 18.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10784,7 +10742,7 @@ snapshots:
       '@leafygreen-ui/a11y': 3.0.6(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/descendants': 3.1.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
@@ -10801,7 +10759,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/form-field': 4.0.10(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -10818,7 +10776,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/form-field': 4.0.10(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/tokens': 4.2.3(@types/react@18.3.31)(react@18.3.1)
@@ -10832,7 +10790,7 @@ snapshots:
   '@leafygreen-ui/toast@8.1.4(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10868,7 +10826,7 @@ snapshots:
   '@leafygreen-ui/tokens@3.2.4(@types/react@18.3.31)(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/lib': 15.7.0(react@18.3.1)
+      '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
       polished: 4.3.1
     transitivePeerDependencies:
@@ -10890,7 +10848,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/descendants': 3.1.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10909,7 +10867,7 @@ snapshots:
   '@leafygreen-ui/tooltip@14.3.3(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/lib': 15.7.1(react@18.3.1)
@@ -11000,7 +10958,7 @@ snapshots:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/compound-component': 0.3.1
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/input-option': 4.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
@@ -11044,7 +11002,7 @@ snapshots:
     dependencies:
       '@leafygreen-ui/button': 25.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11079,7 +11037,7 @@ snapshots:
   '@lg-chat/message-rating@7.1.3(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@lg-chat/leafygreen-chat-provider@6.0.1)(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11102,7 +11060,7 @@ snapshots:
       '@leafygreen-ui/chip': 4.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/compound-component': 0.3.1
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11153,10 +11111,6 @@ snapshots:
       - '@types/react'
       - react
       - supports-color
-
-  '@lg-tools/test-harnesses@0.3.4':
-    dependencies:
-      '@testing-library/dom': 9.3.1
 
   '@lg-tools/test-harnesses@0.3.5':
     dependencies:
@@ -11279,7 +11233,7 @@ snapshots:
       '@mongodb-js/atlas-local-win32-x64-msvc': 1.3.0
     optional: true
 
-  '@mongodb-js/compass-components@1.70.2(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)':
+  '@mongodb-js/compass-components@1.72.0(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)':
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dnd-kit/sortable': 7.0.2(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
@@ -11298,7 +11252,7 @@ snapshots:
       '@leafygreen-ui/drawer': 5.2.4(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/emotion': 5.2.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/guide-cue': 8.2.1(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@leafygreen-ui/hooks': 9.3.2(@types/react@18.3.31)(react@18.3.1)
+      '@leafygreen-ui/hooks': 9.3.3(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon-button': 17.1.6(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/info-sprinkle': 5.0.12(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11335,18 +11289,19 @@ snapshots:
       '@lg-chat/leafygreen-chat-provider': 6.0.1
       '@lg-chat/message': 12.0.1(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@lg-chat/leafygreen-chat-provider@6.0.1)(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@lg-chat/message-prompts': 4.2.3(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@mongodb-js/compass-context-menu': 0.3.19
+      '@mongodb-js/compass-context-menu': 0.4.0
       '@mongodb-js/diagramming': 2.4.1(@types/react@18.3.31)(immer@11.1.3)
+      '@mongodb-js/hadron-document': 8.13.3(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)
+      '@mongodb-js/hadron-type-checker': 7.5.17
+      '@mongodb-js/mongodb-query-util': 2.6.17
+      '@mongodb-js/shell-bson-parser': 2.2.9(bson@7.3.4)
       '@react-aria/interactions': 3.25.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@react-aria/utils': 3.31.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@react-aria/visually-hidden': 3.8.28(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       bson: 7.3.4
       focus-trap-react: 9.0.2(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      hadron-document: 8.12.3(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)
-      hadron-type-checker: 7.5.12
       is-electron-renderer: 2.0.1
       lodash: 4.18.1
-      mongodb-query-util: 2.6.12
       polished: 4.3.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -11367,7 +11322,7 @@ snapshots:
       - socks
       - supports-color
 
-  '@mongodb-js/compass-context-menu@0.3.19':
+  '@mongodb-js/compass-context-menu@0.4.0':
     dependencies:
       react: 18.3.1
 
@@ -11382,7 +11337,7 @@ snapshots:
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.8
       '@lezer/highlight': 1.2.3
-      '@mongodb-js/compass-components': 1.70.2(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
+      '@mongodb-js/compass-components': 1.72.0(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
       '@mongodb-js/mongodb-constants': 0.34.14(bson@7.3.4)
       hast: 0.0.2
       json-schema: 0.4.0
@@ -11427,7 +11382,7 @@ snapshots:
 
   '@mongodb-js/connection-form@1.87.2(@aws-sdk/credential-providers@3.1042.0)(@mongodb-js/oidc-plugin@2.2.1)(@types/react@18.3.31)(bson@7.3.4)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)':
     dependencies:
-      '@mongodb-js/compass-components': 1.70.2(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
+      '@mongodb-js/compass-components': 1.72.0(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
       '@mongodb-js/compass-editor': 0.72.2(@aws-sdk/credential-providers@3.1042.0)(@types/react@18.3.31)(bson@7.3.4)(gcp-metadata@7.0.1)(immer@11.1.3)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(prop-types@15.8.1)(socks@2.8.10)
       '@mongodb-js/connection-info': 0.29.3(@aws-sdk/credential-providers@3.1042.0)(@mongodb-js/oidc-plugin@2.2.1)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)
       '@mongodb-js/shell-bson-parser': 1.6.3(bson@7.3.4)
@@ -11536,7 +11491,7 @@ snapshots:
       '@emotion/react': 11.14.0(@types/react@18.3.31)(react@18.3.1)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
       '@leafygreen-ui/icon': 14.9.1(@types/react@18.3.31)(react@18.3.1)
-      '@leafygreen-ui/inline-definition': 9.2.1(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@leafygreen-ui/inline-definition': 9.2.2(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/leafygreen-provider': 5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@leafygreen-ui/palette': 5.0.3
       '@leafygreen-ui/select': 16.3.0(@leafygreen-ui/leafygreen-provider@5.0.5(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11576,6 +11531,28 @@ snapshots:
   '@mongodb-js/eslint-plugin-devtools@0.3.4': {}
 
   '@mongodb-js/eslint-plugin-devtools@0.3.7': {}
+
+  '@mongodb-js/hadron-document@8.13.3(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)':
+    dependencies:
+      '@mongodb-js/hadron-type-checker': 7.5.17
+      '@mongodb-js/shell-bson-parser': 2.2.9(bson@7.3.4)
+      bson: 7.3.4
+      eventemitter3: 4.0.7
+      lodash: 4.18.1
+      mongodb: 7.9.1(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)
+    transitivePeerDependencies:
+      - '@aws-sdk/credential-providers'
+      - '@mongodb-js/zstd'
+      - gcp-metadata
+      - kerberos
+      - mongodb-client-encryption
+      - snappy
+      - socks
+
+  '@mongodb-js/hadron-type-checker@7.5.17':
+    dependencies:
+      bson: 7.3.4
+      lodash: 4.18.1
 
   '@mongodb-js/mcp-metrics@1.13.0':
     dependencies:
@@ -11638,6 +11615,12 @@ snapshots:
       - supports-color
 
   '@mongodb-js/mongodb-ns@3.2.11': {}
+
+  '@mongodb-js/mongodb-query-util@2.6.17':
+    dependencies:
+      '@mongodb-js/hadron-type-checker': 7.5.17
+      bson: 7.3.4
+      lodash: 4.18.1
 
   '@mongodb-js/mongodb-runner@6.12.2(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)':
     dependencies:
@@ -11756,6 +11739,14 @@ snapshots:
       javascript-stringify: 2.1.0
       web-worker: 1.5.0
 
+  '@mongodb-js/shell-bson-parser@2.2.9(bson@7.3.4)':
+    dependencies:
+      '@mongodb-js/structured-transfer': 0.2.0(bson@7.3.4)
+      acorn: 8.19.0
+      bson: 7.3.4
+      javascript-stringify: 2.1.0
+      web-worker: 1.5.0
+
   '@mongodb-js/signing-utils@0.5.16':
     dependencies:
       '@types/ssh2': 1.15.5
@@ -11767,6 +11758,10 @@ snapshots:
   '@mongodb-js/socksv5@0.0.11':
     dependencies:
       ip-address: 10.7.6
+
+  '@mongodb-js/structured-transfer@0.2.0(bson@7.3.4)':
+    dependencies:
+      bson: 7.3.4
 
   '@mongodb-js/ts-autocomplete@0.5.6':
     dependencies:
@@ -12727,7 +12722,7 @@ snapshots:
   '@testing-library/dom@9.3.1':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       '@types/aria-query': 5.0.4
       aria-query: 5.1.3
       chalk: 4.1.2
@@ -13594,7 +13589,7 @@ snapshots:
 
   babel-plugin-macros@3.1.0:
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       cosmiconfig: 7.1.0
       resolve: 1.22.11
 
@@ -14221,7 +14216,7 @@ snapshots:
       object-keys: 1.1.1
       object.assign: 4.1.7
       regexp.prototype.flags: 1.5.4
-      side-channel: 1.1.0
+      side-channel: 1.1.1
       which-boxed-primitive: 1.1.1
       which-collection: 1.0.2
       which-typed-array: 1.1.19
@@ -14327,7 +14322,7 @@ snapshots:
 
   dom-helpers@5.2.1:
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       csstype: 3.2.3
 
   dom-serializer@0.2.2:
@@ -15138,29 +15133,6 @@ snapshots:
   graceful-fs@4.2.11: {}
 
   graphemer@1.4.0: {}
-
-  hadron-document@8.12.3(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10):
-    dependencies:
-      bson: 7.3.4
-      eventemitter3: 4.0.7
-      hadron-type-checker: 7.5.12
-      lodash: 4.18.1
-      mongodb: 7.9.1(@aws-sdk/credential-providers@3.1042.0)(gcp-metadata@7.0.1)(kerberos@7.0.0)(mongodb-client-encryption@7.0.0)(socks@2.8.10)
-      mongodb-query-parser: 5.1.3(bson@7.3.4)
-    transitivePeerDependencies:
-      - '@aws-sdk/credential-providers'
-      - '@mongodb-js/zstd'
-      - gcp-metadata
-      - kerberos
-      - mongodb-client-encryption
-      - snappy
-      - socks
-      - supports-color
-
-  hadron-type-checker@7.5.12:
-    dependencies:
-      bson: 7.3.4
-      lodash: 4.18.1
 
   hard-rejection@2.1.0: {}
 
@@ -16402,12 +16374,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mongodb-query-util@2.6.12:
-    dependencies:
-      bson: 7.3.4
-      hadron-type-checker: 7.5.12
-      lodash: 4.18.1
-
   mongodb-redact@1.4.11:
     dependencies:
       mongodb-connection-string-url: 7.0.2
@@ -16817,7 +16783,7 @@ snapshots:
 
   polished@4.3.1:
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
 
   possible-typed-array-names@1.1.0: {}
 
@@ -17013,7 +16979,7 @@ snapshots:
 
   react-textarea-autosize@8.5.9(@types/react@18.3.31)(react@18.3.1):
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       react: 18.3.1
       use-composed-ref: 1.4.0(@types/react@18.3.31)(react@18.3.1)
       use-latest: 1.3.0(@types/react@18.3.31)(react@18.3.1)
@@ -17022,7 +16988,7 @@ snapshots:
 
   react-transition-group@4.4.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       dom-helpers: 5.2.1
       loose-envify: 1.4.0
       prop-types: 15.8.1
@@ -17036,7 +17002,7 @@ snapshots:
 
   react-window@1.8.11(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 7.29.13
       memoize-one: 5.2.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)

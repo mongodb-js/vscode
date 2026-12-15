@@ -382,14 +382,15 @@ export async function executeCommand(
   const quickInput = page.locator('.quick-input-widget input[type="text"]');
   await quickInput.waitFor({ state: 'visible', timeout: 5_000 });
 
-  // Clear any existing text and type the command
-  await quickInput.fill('>' + command);
-
-  // Wait for matching commands to appear in the quick pick list
-  await page
-    .locator('.quick-input-list .monaco-list-row')
-    .first()
-    .waitFor({ state: 'visible', timeout: 5_000 });
+  // Type the command and wait until it is first in the list. Retry the
+  // typing: right after a window reload the palette can drop the text and
+  // keep showing its unfiltered "recently used" list.
+  const firstRow = page.locator('.quick-input-list .monaco-list-row').first();
+  await expect(async () => {
+    await quickInput.fill('>' + command);
+    await expect(quickInput).toHaveValue('>' + command, { timeout: 1_000 });
+    await expect(firstRow).toContainText(command, { timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
 
   // Take a screenshot to make it easier to debug test failures in CI
   const slug = command
@@ -399,10 +400,6 @@ export async function executeCommand(
   await page.screenshot({
     path: path.join('test-results', `command-${slug}.png`),
   });
-
-  // Verify the expected command is first in the list
-  const firstRow = page.locator('.quick-input-list .monaco-list-row').first();
-  await expect(firstRow).toContainText(command, { timeout: 5_000 });
 
   // Select the first matching item
   await page.keyboard.press('Enter');
@@ -419,6 +416,27 @@ export async function executeCommand(
  * Connect to MongoDB by executing the connectWithURI command.
  */
 export async function connectToMongoDB(page: Page): Promise<void> {
+  await connectWithConnectionString(
+    page,
+    TEST_DATABASE_URI,
+    `localhost:${TEST_DATABASE_PORT}`,
+  );
+}
+
+/**
+ * Connect with "MongoDB: Connect with Connection String" and wait for the new
+ * tree row containing `rowText` (the host:port the connection is listed under).
+ */
+export async function connectWithConnectionString(
+  page: Page,
+  connectionString: string,
+  rowText: string,
+): Promise<void> {
+  const connectionRows = page
+    .getByRole('tree', { name: 'Connections' })
+    .getByRole('treeitem', { level: 1 });
+  const rowsBefore = await connectionRows.count();
+
   // Step 1: Execute the connect command (don't wait for close since it opens an input box)
   await executeCommand(page, 'MongoDB: Connect with Connection String', {
     waitForClose: false,
@@ -447,15 +465,14 @@ export async function connectToMongoDB(page: Page): Promise<void> {
   await quickInput.waitFor({ state: 'visible', timeout: 10_000 });
 
   // Step 3: Type the connection string and submit
-  await quickInput.fill(TEST_DATABASE_URI);
+  await quickInput.fill(connectionString);
   await page.keyboard.press('Enter');
 
-  // Step 4: Wait for connection to establish
-  // The connection appears as a tree item in the sidebar
-  await page
-    .locator('.monaco-list-row', { hasText: `localhost:${TEST_DATABASE_PORT}` })
-    .first()
-    .waitFor({ state: 'visible', timeout: 30_000 });
+  // Step 4: The command always saves a new connection, so wait for one more
+  // row. Waiting for `rowText` alone passes at once if another connection
+  // already has the same name.
+  await expect(connectionRows).toHaveCount(rowsBefore + 1);
+  await expect(connectionRows.filter({ hasText: rowText })).not.toHaveCount(0);
 }
 
 /**
@@ -604,6 +621,54 @@ export async function getEditorText(
   await editorGroup.page().keyboard.press(isMac ? 'Meta+C' : 'Control+C');
 
   return electronApp.evaluate(({ clipboard }) => clipboard.readText());
+}
+
+/**
+ * Put the window back into a known state between tests: close all editors and
+ * remove every saved connection (disconnecting the active one) and expand the
+ * sidebar sections a test may have collapsed. Tests in a file share one VS
+ * Code window, so without this they leak state into each other.
+ */
+export async function resetConnections(page: Page): Promise<void> {
+  await closeAllEditors(page);
+
+  for (const section of ['Connections', 'Playgrounds', 'Help and Feedback']) {
+    const header = page.getByRole('button', { name: `${section} Section` });
+    if ((await header.getAttribute('aria-expanded')) === 'false') {
+      await header.click();
+    }
+  }
+
+  const rows = page
+    .getByRole('tree', { name: 'Connections' })
+    .getByRole('treeitem', { level: 1 });
+  const dialog = page.locator('.monaco-dialog-box');
+  const pickPlaceholder = page.locator(
+    '.quick-input-widget input[placeholder^="Choose a connection to remove"]',
+  );
+
+  // Bounded so a broken removal fails loudly instead of looping forever.
+  for (let attempts = 0; (await rows.count()) > 0; attempts++) {
+    if (attempts >= 20) {
+      throw new Error('Could not remove all saved connections.');
+    }
+    const before = await rows.count();
+
+    await executeCommand(page, 'MongoDB: Remove Connection...', {
+      waitForClose: false,
+    });
+
+    // With several connections the command asks which one to remove (take the
+    // first); with a single one it goes straight to the confirmation.
+    await pickPlaceholder.or(dialog).first().waitFor({ timeout: 10_000 });
+    if (await pickPlaceholder.isVisible()) {
+      await page.keyboard.press('Enter');
+    }
+    await dialog.getByRole('button', { name: 'Yes' }).click();
+    await dialog.waitFor({ state: 'hidden', timeout: 10_000 });
+
+    await expect(rows).toHaveCount(before - 1);
+  }
 }
 
 /**
