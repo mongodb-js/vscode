@@ -38,12 +38,31 @@ let second: MongoCluster | undefined;
 const overviewFrame = (): ReturnType<Page['frameLocator']> =>
   page.frameLocator('iframe.webview.ready').frameLocator('#active-frame');
 
+// A connection row's label ends with "connected" once the connection is
+// established ("(?<!dis)" so a disconnected row doesn't match).
+async function expectConnected(port: string): Promise<void> {
+  await expect(
+    page
+      .getByRole('tree', { name: 'Connections' })
+      .getByRole('treeitem', { name: new RegExp(`^localhost:${port}(,|$)`) })
+      .first(),
+  ).toContainText(/(?<!dis)connected/, { timeout: 60_000 });
+}
+
+// Connect to the first server and wait until it is really connected, so a
+// later switch can't cancel a connection that is still pending.
+async function connectToFirstServer(): Promise<void> {
+  await connectToMongoDB(page);
+  await expectConnected(TEST_DATABASE_PORT);
+}
+
 async function switchToSecondConnection(): Promise<void> {
   await connectWithConnectionString(
     page,
     `mongodb://localhost:${SECOND_PORT}`,
     `localhost:${SECOND_PORT}`,
   );
+  await expectConnected(SECOND_PORT);
 }
 
 test.beforeAll(async function () {
@@ -91,7 +110,7 @@ test.afterAll(async function () {
 });
 
 test('the overview page shows the new connection after switching connections', async () => {
-  await connectToMongoDB(page);
+  await connectToFirstServer();
   await executeCommand(page, 'MongoDB: Open Overview Page');
 
   const frame = overviewFrame();
@@ -118,7 +137,7 @@ test('the overview page shows the new connection after switching connections', a
 });
 
 test('a playground run targets the new server after switching connections', async () => {
-  await connectToMongoDB(page);
+  await connectToFirstServer();
   await switchToSecondConnection();
 
   // The same playground code can only succeed against the second server.
@@ -138,7 +157,7 @@ test('a playground run targets the new server after switching connections', asyn
 });
 
 test('playground completions come from the new server after switching connections', async () => {
-  await connectToMongoDB(page);
+  await connectToFirstServer();
   await switchToSecondConnection();
   await createPlayground(electronApp, page, '');
 
