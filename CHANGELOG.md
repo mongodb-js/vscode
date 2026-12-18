@@ -12,11 +12,12 @@
 
 ## [v1.18.4](https://github.com/mongodb-js/vscode/releases/tag/v1.18.4) - 2026-12-07
 
-Edit the release notes before publishing.
-
 ## What's Changed
-* fix(connection): show server-provided notification text as plain text - VSCODE-883 by @dudaschar in https://github.com/mongodb-js/vscode/pull/1394
+* fix(connection): show server-provided notification text as plain text - by @dudaschar in https://github.com/mongodb-js/vscode/pull/1394
+ 
 
+> [!WARNING]
+> This release contains a fix for [CVE-2026-155000](https://vulnogram.org/seaview/?CVE-2026-155000) that affects all versions of VSCode Extension starting from 0.0.2.
 
 **Full Changelog**: https://github.com/mongodb-js/vscode/compare/v1.18.3...v1.18.4
 
